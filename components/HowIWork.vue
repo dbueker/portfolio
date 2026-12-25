@@ -3,7 +3,7 @@
 
 <template>
     <div class="px-6 py-20">
-        <p class="mx-auto mt-8 mb-24 font-display text-display-mobile lg:text-display-desktop text-center text-on-background">How I work</p>
+        <p class="mx-auto lg:max-w-screen-lg mt-8 mb-24 font-title text-headline-mobile lg:text-headline-desktop text-on-background">How I work</p>
         <div class="space-y-16 lg:max-w-screen-lg mx-auto">
             <AboutItem color="onLight" headline="Communication" text="Precise and honest communication plays a key role in every team, regardless of profession. I value honesty, integrity and humor in any kind of relationship."/>
             <AboutItem color="onLight" headline="See the big picture" text="It's easy to lose sight of longterm goals when focusing on the details. I commit to ideas and visions that have a positive impact and always seek to evaluate what’s important for making these ideas become reality."/>

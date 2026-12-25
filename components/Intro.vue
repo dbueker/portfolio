@@ -1,8 +1,7 @@
 <template>
     <div class="px-6 pt-20 mb-28 max-w-screen-lg mx-auto space-y-40">
-        <div class="text-on-background grid justify-items-center">
-            <p class="font-display text-display-mobile lg:text-display-desktop text-center">Daniel Bueker</p>
-            <p class="pt-12 text-body-large text-on-background-subdued text-center max-w-[600px]">I am a digital product designer and researcher. My focus is making sure we build the right solution with a high quality user experience.</p>
+        <div class="text-on-background">
+            <p class="text-headline-mobile lg:text-headline-desktop text-on-background-subdued ">I am a digital product designer and researcher. My focus is making sure we build the right solution with a high quality user experience.</p>
         </div>
         <div class="space-y-6 pb-10 md:w-2/3">
             <p class="text-headline-mobile lg:text-headline-desktop">Selected Work <span class="text-blue">(3)</span></p>

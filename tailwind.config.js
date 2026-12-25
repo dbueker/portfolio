@@ -10,18 +10,9 @@ module.exports = {
   ],
   theme: {
     fontFamily: {
-      sans: ['"Instrument Sans"', 'sans-serif'],
-      display: ['"BBH Bartle"', 'sans-serif']
+      sans: ['"Instrument Sans"', 'sans-serif']
     },
     fontSize: {
-      'display-mobile': ['32px', {
-        lineHeight: '120%',
-        fontWeight: '400',
-      }],
-      'display-desktop': ['48px', {
-        lineHeight: '120%',
-        fontWeight: '400',
-      }],
       'title-mobile': ['56px', {
         lineHeight: '105%',
         fontWeight: '600',
@@ -77,7 +68,7 @@ module.exports = {
         fontWeight: '400',
         letterSpacing: '0em',
       }],
-      'menu': ['18px', {
+      'menu': ['12px', {
         lineHeight: '110%',
         fontWeight: '500',
         letterSpacing: '0.015em',
