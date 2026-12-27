@@ -1,0 +1,148 @@
+---
+// Every element has a shape and the code that describes it, at the same height
+const elements = [
+  {
+    shape: { y: 63, height: 129, rx: 12, fill: 'var(--blue)' },
+    code: [
+      { x: 76, y: 89, text: '<img' },
+      { x: 99, y: 119, text: 'src="cover.jpg"' },
+      { x: 99, y: 149, text: 'alt="Cover"' },
+      { x: 76, y: 179, text: '/>' },
+    ],
+  },
+  {
+    shape: { y: 210, height: 38, rx: 8, fill: 'var(--orange)' },
+    code: [{ x: 76, y: 235, text: '<h2>Headline</h2>' }],
+  },
+  {
+    shape: { y: 266, height: 72, rx: 36, fill: 'var(--mint)' },
+    code: [{ x: 76, y: 308, text: '<button>Ship</button>' }],
+  },
+];
+---
+
+<div class="stage" role="img" aria-label="Design turns into code and back">
+  {elements.map(({ shape, code }, index) => (
+    <div class="element" style={`--index: ${index}`}>
+      <svg viewBox="0 0 400 400">
+        <rect x="76" width="248" {...shape} />
+      </svg>
+      <svg viewBox="0 0 400 400" class="code">
+        {code.map(({ x, y, text }) => (
+          <text x={x} y={y}>
+            {text}
+          </text>
+        ))}
+      </svg>
+      <svg viewBox="0 0 400 400" class="next">
+        <rect x="76" width="248" {...shape} />
+      </svg>
+    </div>
+  ))}
+</div>
+
+<style>
+  .stage {
+    /* From the axis to the shape or the code, in percent of the box width. The shapes are
+       62% wide, so with slightly more than half of that they meet at a right angle. */
+    --depth: 34cqi;
+    --duration: 5s;
+    --curve: cubic-bezier(0.85, 0, 0.15, 1);
+    display: grid;
+    container-type: inline-size;
+    /* The large distance keeps the turn flat */
+    perspective: 3000px;
+  }
+
+  /* The elements lie on top of each other, each drawn at its own height */
+  .element,
+  svg {
+    grid-area: 1 / 1;
+    width: 100%;
+  }
+
+  /* Shape, code and again the shape stand at right angles to each other, like the sides of
+     a cube. Every turn goes 90 degrees further. After two turns it looks the same again.
+     The elements start slightly one after the other. */
+  .element {
+    --delay: calc(var(--index) * 0.1s);
+    display: grid;
+    transform: translateZ(calc(-1 * var(--depth)));
+    transform-style: preserve-3d;
+    animation: turn var(--duration) var(--curve) var(--delay) infinite backwards;
+  }
+
+  /* What turns away fades out, what turns in fades in */
+  svg {
+    backface-visibility: hidden;
+    transform: rotateY(var(--angle, 0deg)) translateZ(var(--depth));
+    animation: fade-shape var(--duration) var(--curve) var(--delay) infinite backwards;
+  }
+
+  .code {
+    --angle: 90deg;
+    animation-name: fade-code;
+  }
+
+  .next {
+    --angle: 180deg;
+  }
+
+  text {
+    fill: var(--dark);
+    font:
+      500 19px ui-monospace,
+      Menlo,
+      Consolas,
+      monospace;
+  }
+
+  @keyframes turn {
+    0%,
+    26% {
+      transform: translateZ(calc(-1 * var(--depth))) rotateY(0deg);
+    }
+
+    50%,
+    76% {
+      transform: translateZ(calc(-1 * var(--depth))) rotateY(-90deg);
+    }
+
+    100% {
+      transform: translateZ(calc(-1 * var(--depth))) rotateY(-180deg);
+    }
+  }
+
+  @keyframes fade-shape {
+    0%,
+    26%,
+    100% {
+      opacity: 1;
+    }
+
+    50%,
+    76% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-code {
+    0%,
+    26%,
+    100% {
+      opacity: 0;
+    }
+
+    50%,
+    76% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .element,
+    svg {
+      animation: none;
+    }
+  }
+</style>

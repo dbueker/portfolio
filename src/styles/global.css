@@ -1,0 +1,313 @@
+/* Fonts */
+
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('../assets/fonts/Instrument_Sans/InstrumentSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('../assets/fonts/Instrument_Sans/InstrumentSans-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('../assets/fonts/Instrument_Sans/InstrumentSans-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* Variables. Breakpoints used everywhere: 768px (tablet) and 1024px (desktop) */
+
+:root {
+  --light: #f0f0f0;
+  --dark: #000000;
+  --white: #ffffff;
+  /* All grey text */
+  --grey: #555555;
+  /* Lines between content. On a dark background, set --divider to --divider-on-dark. */
+  --divider: #cccccc;
+  --divider-on-dark: #333333;
+  /* Boxes behind animations and images */
+  --tile: color-mix(in srgb, var(--dark) 3%, transparent);
+  --blue: #0d00ff;
+  /* Animations in the expertise section, together with --blue */
+  --orange: #fe8717;
+  --mint: #18ffaf;
+
+  /* The content is 1060px wide, plus the page padding (24px) on both sides */
+  --width-text: 1108px;
+  --page-padding: var(--space-24);
+  --menu-height: 86px;
+
+  /* Rounded corners: images and boxes, and full circles */
+  --radius: 40px;
+  --radius-round: 50%;
+
+  /* Spacing. Use only these values for margins, paddings and gaps. */
+  --space-4: 4px; /* Inside of links */
+  --space-8: 8px; /* Small headline to its text */
+  --space-16: 16px; /* Between paragraphs */
+  --space-24: 24px; /* Headline to its text, columns */
+  --space-32: 32px; /* Rows with a line */
+  --space-40: 40px; /* Teasers, inside of tiles */
+  --space-64: 64px; /* Headline to images or lists, wide columns */
+  --space-80: 80px; /* Start of a page */
+  --section-gap: 96px; /* Between sections and above the footer */
+
+  /* Duration: pressing something, hovering, slow zoom */
+  --fast: 0.15s;
+  --hover: 0.25s;
+  --slow: 0.6s;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Opening and closing of the mobile menu, scrolling after a click in the menu */
+  --open-duration: 0.7s;
+  --open-curve: cubic-bezier(0.6, 0, 0.1, 1);
+  /* While it opens, the items inside rise one after the other */
+  --rise: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  /* Elements that appear while scrolling, see Reveal.astro */
+  --reveal: 1s cubic-bezier(0.25, 0.7, 0.25, 1);
+  /* How far elements move up while they fade in: when scrolling and in the mobile menu */
+  --rise-distance: 24px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --section-gap: 112px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --section-gap: 128px;
+  }
+}
+
+/* Base */
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Instrument Sans', sans-serif;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  background: var(--light);
+}
+
+/* Only visible when scrolling past the end of the page: continues the dark footer.
+   The class is set in Layout.astro. */
+html.near-end {
+  background: var(--dark);
+}
+
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Sections that get the focus from a menu link, see Menu.astro. They are not a control, so no outline. */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Text styles */
+
+.text-title {
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 105%;
+  letter-spacing: -0.04em;
+}
+
+.text-headline {
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 110%;
+  letter-spacing: -0.025em;
+}
+
+.text-chapter {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 120%;
+}
+
+.text-body-tiny {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 100%;
+}
+
+.text-body-small-regular {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 160%;
+}
+
+.text-body-small-medium {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 160%;
+}
+
+.text-body-regular {
+  color: var(--grey);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 160%;
+}
+
+.text-body-medium {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 160%;
+}
+
+.text-body-extralarge {
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 120%;
+  letter-spacing: 0.015em;
+}
+
+.text-button {
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 110%;
+}
+
+@media (min-width: 1024px) {
+  .text-title {
+    font-size: 80px;
+  }
+
+  .text-headline {
+    font-size: 48px;
+    letter-spacing: -0.03em;
+  }
+
+  .text-body-extralarge {
+    font-size: 32px;
+  }
+}
+
+/* Centers content and gives it the same width and edges on every page */
+
+.container {
+  width: 100%;
+  max-width: var(--width-text);
+  margin: 0 auto;
+  padding: 0 var(--page-padding);
+}
+
+/* Box with a background around images */
+
+.tile {
+  padding: var(--space-40) var(--space-32);
+  border-radius: var(--radius);
+}
+
+@media (min-width: 768px) {
+  .tile {
+    padding: var(--space-64) var(--space-40);
+  }
+}
+
+/* Horizontal line */
+
+.divider {
+  height: 1px;
+  background: var(--divider);
+}
+
+/* Row of the menu and of the last line in the footer. Together with its divider
+   it is exactly as high as --menu-height. */
+
+.bar {
+  display: flex;
+  align-items: center;
+  height: calc(var(--menu-height) - 1px);
+  padding: 0 var(--page-padding);
+}
+
+.bar > a,
+.bar > p,
+.bar nav a {
+  padding: var(--space-4) var(--space-8);
+}
+
+/* Hover effect: a colored area slides in from the left behind the text.
+   Set the colors with --wipe-from, --wipe-to and --wipe-text.
+   Inside of .wipe-area the effect starts when hovering the whole area. */
+
+.wipe {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    color var(--hover) var(--ease),
+    transform var(--fast) var(--ease);
+}
+
+.wipe::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--wipe-from);
+  /* A bit more than 100%, otherwise a thin line can stay visible at the left edge */
+  transform: translateX(-102%);
+  transition:
+    background-color var(--hover) var(--ease),
+    transform var(--hover) var(--ease);
+}
+
+@media (min-width: 768px) {
+  .wipe:hover,
+  .wipe-area:hover .wipe {
+    color: var(--wipe-text);
+  }
+
+  .wipe:hover::before,
+  .wipe-area:hover .wipe::before {
+    background: var(--wipe-to);
+    transform: none;
+  }
+
+  .wipe:active,
+  .wipe-area:active .wipe {
+    transform: scale(0.98);
+  }
+}

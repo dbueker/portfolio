@@ -1,0 +1,13 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Section from './Section.astro';
+import Teaser from './Teaser.astro';
+
+type Props = ComponentProps<typeof Teaser>;
+---
+
+<Section headline="Next project">
+  <div slot="below">
+    <Teaser {...Astro.props} />
+  </div>
+</Section>

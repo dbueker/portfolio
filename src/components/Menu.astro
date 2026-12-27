@@ -1,0 +1,268 @@
+---
+/* Sticky menu. Below 768px the links move into a fullscreen overlay behind a hamburger button. */
+
+const links = [
+  { label: 'EXPERTISE', href: '/#expertise' },
+  { label: 'WORK', href: '/#selected-work' },
+  // The footer of the current page
+  { label: 'CONTACT', href: '#contact' },
+];
+---
+
+<header class="frosted">
+  <div class="bar text-body-small-medium">
+    <a href="/" class="wipe">
+      DANIEL BÜKER
+    </a>
+    <nav class="desktop-links">
+      {links.map(({ label, href }) => (
+        <a href={href} class="wipe">
+          {label}
+        </a>
+      ))}
+    </nav>
+    <button type="button" class="icon-button" aria-label="Open menu" aria-haspopup="dialog" data-menu-open>
+      <svg width="24" height="24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M2 6h20M2 12h20M2 18h20"></path>
+      </svg>
+    </button>
+  </div>
+  <div class="divider"></div>
+</header>
+
+<!-- Outside of <header>, because its blur would not work inside another blurred element -->
+<dialog class="frosted" aria-label="Menu" data-menu>
+  <div class="bar text-body-small-medium">
+    <a href="/">DANIEL BÜKER</a>
+    <button type="button" class="icon-button" aria-label="Close menu" autofocus data-menu-close>
+      <svg width="24" height="24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M4 4l16 16M20 4L4 20"></path>
+      </svg>
+    </button>
+  </div>
+  <div class="divider"></div>
+  <nav class="overlay-links text-button">
+    {links.map(({ label, href }, index) => (
+      <a href={href}>
+        <span style={`--index: ${index}`}>{label}</span>
+      </a>
+    ))}
+  </nav>
+</dialog>
+
+<script>
+  import { navigate } from 'astro:transitions/client';
+  import { smoothScroll } from '../scripts/smoothScroll';
+
+  const getOverlay = () => document.querySelector<HTMLDialogElement>('[data-menu]')!;
+
+  // Resolves when the overlay has closed completely, or right away if it was not open
+  const closeOverlay = async () => {
+    const overlay = getOverlay();
+    overlay.close();
+    await Promise.allSettled(overlay.getAnimations().map((animation) => animation.finished));
+  };
+
+  // Links to the current page scroll, all others open the new page
+  const follow = (link: HTMLAnchorElement) => {
+    if (link.pathname !== window.location.pathname) {
+      navigate(link.href);
+      return;
+    }
+    const section = document.getElementById(link.hash.slice(1));
+    smoothScroll(section);
+
+    // Like a normal link: show the section in the address and continue there with the Tab key
+    window.history.replaceState(window.history.state, '', link.href);
+    if (section) {
+      section.tabIndex = -1;
+      section.focus({ preventScroll: true });
+    }
+  };
+
+  // Runs before the page router (capture), which would follow the link without waiting for the overlay
+  document.addEventListener(
+    'click',
+    (event) => {
+      const target = event.target as Element;
+
+      if (target.closest('[data-menu-open]')) getOverlay().showModal();
+      if (target.closest('[data-menu-close]')) getOverlay().close();
+
+      const link = target.closest<HTMLAnchorElement>('header a, [data-menu] a');
+      const opensNewTab = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+      if (!link || opensNewTab) return;
+
+      event.preventDefault();
+      closeOverlay().then(() => follow(link));
+    },
+    { capture: true },
+  );
+
+  // The overlay only exists on small screens: close it when the screen gets wider, e.g. by rotating a tablet.
+  window.matchMedia('(min-width: 768px)').addEventListener('change', () => getOverlay().close());
+</script>
+
+<style>
+  /* Frosted glass: the page shines through, blurred. Less than 60% gets hard to read over dark areas. */
+  .frosted {
+    background: color-mix(in srgb, var(--light) 80%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    transition: opacity 0s var(--open-duration);
+  }
+
+  /* Invisible as long as the overlay covers it, otherwise the glass effect would be doubled there */
+  header:has(+ dialog[open]) {
+    opacity: 0;
+    transition-delay: 0s;
+  }
+
+  .bar {
+    justify-content: space-between;
+  }
+
+  .wipe {
+    --wipe-from: transparent;
+    --wipe-to: var(--dark);
+    --wipe-text: var(--white);
+  }
+
+  .desktop-links {
+    display: none;
+    column-gap: var(--space-40);
+  }
+
+  /* 48px touch area around the 24px icon. The negative margin lines the icon up with the page padding. */
+  .icon-button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-right: calc((24px - 48px) / 2);
+  }
+
+  svg {
+    fill: none;
+  }
+
+  /* Fullscreen overlay. Its first row looks like the sticky menu and covers it right away. From there it
+     opens to the bottom: slow start, faster in the middle, long slow end. Closes the same way back.
+     When closed it is hidden with "visibility", not with "display": Firefox cannot animate "display". */
+  dialog {
+    --duration: var(--open-duration);
+    --curve: var(--open-curve);
+
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    color: var(--dark);
+    visibility: hidden;
+    clip-path: inset(0 0 calc(100% - var(--menu-height)) 0);
+    transition:
+      clip-path var(--duration) var(--curve),
+      opacity var(--duration) var(--ease),
+      visibility 0s var(--duration);
+  }
+
+  dialog[open] {
+    visibility: visible;
+    clip-path: inset(0);
+    transition-delay: 0s;
+  }
+
+  /* While it closes, a second tap does not follow a link again */
+  dialog:not([open]) {
+    pointer-events: none;
+  }
+
+  dialog::backdrop {
+    display: none;
+  }
+
+  /* The page behind the open overlay does not scroll */
+  :global(html:has([data-menu][open])) {
+    overflow: hidden;
+  }
+
+  .overlay-links {
+    display: grid;
+    justify-items: start;
+    margin: auto 0;
+    padding: var(--space-40) var(--page-padding);
+  }
+
+  .overlay-links a {
+    padding: var(--space-16) var(--space-8);
+  }
+
+  /* The labels move up a little and fade in, one after the other.
+     While the overlay closes they stay in place. */
+  .overlay-links span {
+    display: block;
+    opacity: 0;
+    transform: translateY(var(--rise-distance));
+    transition:
+      opacity 0s var(--duration),
+      transform 0s var(--duration);
+  }
+
+  dialog[open] span {
+    --delay: calc(0.3s + var(--index) * 0.08s);
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--rise) var(--delay),
+      transform var(--rise) var(--delay);
+  }
+
+  /* "Reduce motion" is set in the operating system: only a short fade */
+  @media (prefers-reduced-motion: reduce) {
+    header:has(+ dialog[open]) {
+      opacity: 1;
+    }
+
+    dialog {
+      --duration: 0.2s;
+      clip-path: none;
+      opacity: 0;
+    }
+
+    dialog[open] {
+      clip-path: none;
+      opacity: 1;
+    }
+
+    .overlay-links span,
+    dialog[open] span {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .desktop-links {
+      display: flex;
+    }
+
+    .icon-button,
+    dialog {
+      display: none;
+    }
+  }
+</style>

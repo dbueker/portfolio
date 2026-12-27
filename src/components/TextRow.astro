@@ -1,0 +1,44 @@
+---
+/* A headline with its text, separated from the next row by a line */
+interface Props {
+  headline: string;
+  /** Use h2 on pages without other headlines above the row */
+  level?: 'h2' | 'h3';
+}
+
+const { headline, level: Headline = 'h3' } = Astro.props;
+---
+
+<div class="row" data-reveal-group>
+  <Headline class="text-body-medium" data-reveal>
+    {headline}
+  </Headline>
+  <div class="text-body-regular" data-reveal>
+    <slot />
+  </div>
+</div>
+
+<style>
+  .row {
+    display: grid;
+    gap: var(--space-8) var(--space-32);
+    padding: var(--space-32) 0;
+    border-top: 1px solid var(--divider);
+  }
+
+  .row:last-child {
+    border-bottom: 1px solid var(--divider);
+  }
+
+  /* The sentence to remember, e.g. the impact */
+  .row :global(strong) {
+    color: var(--dark);
+    font-weight: 500;
+  }
+
+  @media (min-width: 768px) {
+    .row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+  }
+</style>

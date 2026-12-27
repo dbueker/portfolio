@@ -1,0 +1,96 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  /** Background of the tile, grey by default */
+  color?: string;
+  /** Numbered notes. x and y say where the number sits on the image, in percent. */
+  notes: { headline: string; text: string; x: number; y: number }[];
+}
+
+const { image, alt, color = 'var(--tile)', notes } = Astro.props;
+---
+
+<div class="screen-with-notes">
+  <div class="tile" style={`background: ${color}`} data-reveal>
+    <div class="screen">
+      <Image src={image} alt={alt} widths={[300, 450, 600]} sizes="280px" quality={90} />
+      {notes.map(({ x, y }, index) => (
+        <span class="marker text-body-small-medium" style={`left: ${x}%; top: ${y}%`} aria-hidden="true">
+          {index + 1}
+        </span>
+      ))}
+    </div>
+  </div>
+  <ol>
+    {notes.map(({ headline, text }, index) => (
+      <li data-reveal-group>
+        <h3 class="text-body-medium" data-reveal>
+          <span>{index + 1}</span> {headline}
+        </h3>
+        <p class="text-body-regular" data-reveal>
+          {text}
+        </p>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .screen-with-notes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-40);
+  }
+
+  .tile {
+    display: grid;
+    place-items: center;
+  }
+
+  .screen {
+    position: relative;
+    width: min(280px, 100%);
+  }
+
+  .marker {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 2px solid var(--white);
+    border-radius: var(--radius-round);
+    background: var(--dark);
+    color: var(--white);
+    translate: -50% -50%;
+  }
+
+  ol {
+    display: grid;
+    align-content: center;
+    gap: var(--space-32);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  h3 {
+    margin-bottom: var(--space-8);
+  }
+
+  h3 span {
+    margin-right: var(--space-4);
+    color: var(--grey);
+  }
+
+  @media (min-width: 768px) {
+    .screen-with-notes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-64);
+    }
+  }
+</style>

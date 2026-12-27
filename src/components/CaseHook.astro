@@ -1,0 +1,17 @@
+---
+/* A line between the short version and the chapters that makes people read on. Text in a <span> is grey. */
+---
+
+<p class="container text-headline" data-reveal>
+  <slot />
+</p>
+
+<style>
+  p {
+    text-wrap: balance;
+  }
+
+  p :global(span) {
+    color: var(--grey);
+  }
+</style>

@@ -1,0 +1,107 @@
+---
+/* Elements appear when they scroll into the screen for the first time. They move up
+   a little and fade in, like the links in the mobile menu.
+
+   Add one of these attributes to an element:
+   data-reveal          text, images and tiles
+   data-reveal="fade"   lines, they only fade in
+
+   Elements that belong together form a group: put data-reveal-group on the element around them.
+   As soon as the group enters the screen, its elements appear slightly one after the other.
+   Groups that enter together overlap, so nobody has to wait for the last one.
+
+   Without an attribute an element is simply there, like the menu and the last line of the footer.
+
+   After a page change the new page appears as a whole, see Layout.astro. The elements that are on the
+   screen then come with it. Only the ones further down appear while scrolling. */
+---
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => {
+      let position = 0;
+
+      for (const { target, isIntersecting, boundingClientRect } of entries) {
+        // Already above the screen, e.g. after going back to a page that was scrolled down
+        const isAbove = boundingClientRect.bottom <= 0;
+        if (!isIntersecting && !isAbove) continue;
+
+        // The elements inside of a group inherit the position
+        if (isIntersecting) (target as HTMLElement).style.setProperty('--position', String(position++));
+        target.classList.add('revealed');
+        target.querySelectorAll<HTMLElement>('[data-reveal]').forEach((element, order) => {
+          element.style.setProperty('--order', String(order));
+          element.classList.add('revealed');
+        });
+        observer.unobserve(target);
+      }
+    },
+    // Start when the element or group is 40px inside the screen
+    { rootMargin: '0px 0px -40px 0px' },
+  );
+
+  // All groups, and the elements that do not belong to one
+  const getTargets = () =>
+    [...document.querySelectorAll('[data-reveal-group], [data-reveal]')].filter(
+      (element) => !element.parentElement!.closest('[data-reveal-group]'),
+    );
+
+  // Runs after every page change, before the new page is visible
+  document.addEventListener('astro:after-swap', () => {
+    getTargets()
+      .filter((target) => target.getBoundingClientRect().top < window.innerHeight)
+      .forEach((target) => target.classList.add('comes-with-page'));
+  });
+
+  // Runs on the first page and after every page change
+  document.addEventListener('astro:page-load', () => {
+    observer.disconnect();
+    getTargets()
+      .filter((target) => !target.classList.contains('comes-with-page'))
+      .forEach((target) => observer.observe(target));
+  });
+</script>
+
+<style is:global>
+  /* Firefox would scroll along with the elements while they rise, and links to a section
+     would end up too far down */
+  [data-reveal] {
+    overflow-anchor: none;
+  }
+
+  /* Without JavaScript and in print everything is simply visible */
+  @media screen and (scripting: enabled) {
+    [data-reveal]:not(.revealed, .comes-with-page, .comes-with-page *) {
+      opacity: 0;
+    }
+
+    [data-reveal].revealed {
+      --delay: calc(var(--position, 0) * 0.08s + var(--order, 0) * 0.12s);
+      animation: reveal var(--reveal) var(--delay) backwards;
+    }
+
+    .revealed[data-reveal='fade'] {
+      animation-name: reveal-fade;
+    }
+  }
+
+  /* "Reduce motion" is set in the operating system */
+  @media screen and (scripting: enabled) and (prefers-reduced-motion: reduce) {
+    .revealed[data-reveal] {
+      animation-name: reveal-fade;
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      translate: 0 var(--rise-distance);
+    }
+  }
+
+  @keyframes reveal-fade {
+    from {
+      opacity: 0;
+    }
+  }
+</style>

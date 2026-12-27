@@ -1,0 +1,97 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import Menu from '../components/Menu.astro';
+import Footer from '../components/Footer.astro';
+import Cursor from '../components/Cursor.astro';
+import Reveal from '../components/Reveal.astro';
+
+interface Props {
+  /** Name of the page. Browser tab and search results show it together with "Daniel Büker". */
+  title: string;
+  /** One or two sentences for search results */
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} – Daniel Büker</title>
+    <meta name="description" content={description} />
+    <ClientRouter />
+  </head>
+  <body>
+    <div class="page">
+      <Menu />
+      <main>
+        <slot />
+      </main>
+      <Footer />
+    </div>
+    <Cursor />
+    <Reveal />
+  </body>
+</html>
+
+<script>
+  // Scrolling past the edge shows the background of <html>: light at the top, dark below the footer.
+  const root = document.documentElement;
+  const updateEdgeColor = () => {
+    const middle = (root.scrollHeight - window.innerHeight) / 2;
+    root.classList.toggle('near-end', window.scrollY > middle);
+  };
+  document.addEventListener('scroll', updateEdgeColor, { passive: true });
+  document.addEventListener('astro:page-load', updateEdgeColor);
+
+  // Page transition: the old page fades out, then the new page moves up a little and fades in as a whole.
+  // The menu stays where it is. The classes are styled below, they disappear with the next page change.
+  document.addEventListener('astro:before-preparation', (event) => {
+    const loadNewPage = event.loader;
+    event.loader = async () => {
+      root.classList.remove('page-enters');
+      root.classList.add('page-leaves');
+      const fadeOut = document.querySelector('main')!.getAnimations();
+      await Promise.all([loadNewPage(), ...fadeOut.map((animation) => animation.finished)]);
+    };
+  });
+
+  document.addEventListener('astro:after-swap', () => root.classList.add('page-enters'));
+</script>
+
+<style>
+  .page {
+    background: var(--light);
+    color: var(--dark);
+  }
+
+  /* Even spacing between all sections and above the footer */
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--section-gap);
+    padding-bottom: var(--section-gap);
+  }
+
+  /* Page transition, see the script above */
+  :global(.page-leaves :is(main, footer)) {
+    opacity: 0;
+    transition: opacity 0.3s var(--ease);
+  }
+
+  /* Moves like the elements that appear while scrolling, see Reveal.astro */
+  :global(.page-enters :is(main, footer)) {
+    overflow-anchor: none;
+    animation: reveal var(--reveal) backwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.page-enters :is(main, footer)) {
+      animation-name: reveal-fade;
+    }
+  }
+</style>

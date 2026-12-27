@@ -1,0 +1,146 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import HeaderImages from '../components/HeaderImages.astro';
+import CaseHook from '../components/CaseHook.astro';
+import TextRow from '../components/TextRow.astro';
+import Section from '../components/Section.astro';
+import CaseImages from '../components/CaseImages.astro';
+import CaseNotes from '../components/CaseNotes.astro';
+import CaseTable from '../components/CaseTable.astro';
+import CaseCredits from '../components/CaseCredits.astro';
+import NextProject from '../components/NextProject.astro';
+import { projects } from '../projects';
+import DBStreckenagent1A from '../assets/DBStreckenagent1A.jpg';
+import DBStreckenagent1B from '../assets/DBStreckenagent1B.jpg';
+import scooters from '../assets/cases/db-scooters.png';
+import filter from '../assets/cases/db-filter.png';
+import filtered from '../assets/cases/db-filtered.png';
+import bikes from '../assets/cases/db-bikes.png';
+import station from '../assets/cases/db-station.png';
+import bike from '../assets/cases/db-bike.png';
+---
+
+<Layout title="DB Streckenagent" description={projects.streckenagent.text}>
+  <Header subtitle="DB Streckenagent — 2023 — Mobimeo" title="One mobility app to combine public and shared transport">
+    <HeaderImages
+      images={[DBStreckenagent1A, DBStreckenagent1B]}
+      alt="Screens of DB Streckenagent with scooters and a car on the map, next to entries for stations, scooters, bikes and cars"
+    />
+  </Header>
+
+  <Section headline="In short">
+    <div slot="below">
+      <TextRow headline="Context">
+        DB Streckenagent was Germany’s second most used mobility app. At Mobimeo, a mobility venture of Deutsche Bahn,
+        our goal was to provide one single app for all local transport options.
+      </TextRow>
+      <TextRow headline="Problem">
+        People want to compare what is available nearby before they choose. We had to find out which variables matter
+        most when choosing a vehicle. It turned out that this differs between vehicle types.
+      </TextRow>
+      <TextRow headline="Direction">
+        Semi-structured interviews and rapid prototyping showed us how people choose and which vehicle features are
+        actually important to them. So we combined a list with a map to bring the important information directly to the
+        first level.
+      </TextRow>
+      <TextRow headline="My role">
+        As a designer in a team of seven, I owned the area of shared transport and was responsible for the whole
+        experience, from research to prototypes and final design.
+      </TextRow>
+      <TextRow headline="Impact">
+        <strong>
+          I redesigned the core area of shared transport into a combination of map and vehicle list that shows the most
+          important features for each vehicle type.
+        </strong>
+        User feedback showed that people got to their final vehicle selection faster and were more confident that they
+        had chosen the best option for them. This directly increased user satisfaction in test sessions.
+      </TextRow>
+    </div>
+  </Section>
+
+  <CaseHook>
+    Want to know why the best bike is not always the closest one? <span>Read on.</span>
+  </CaseHook>
+
+  <Section headline="People decide in two steps">
+    With a mix of semi-structured interviews and rapid prototyping it became clear: users first choose a mode of
+    transport, then compare vehicles. They prefer a list for this, and use the map to validate their selection.
+    <CaseTable
+      slot="below"
+      columns={['What we learned', 'What it led to']}
+      rows={[
+        [
+          'Participants want to compare options before they make a selection.',
+          'Comparison comes first. No vehicle is preselected.',
+        ],
+        ['The map improves the decision.', 'The map stays as a second way to select vehicles and stations.'],
+        [
+          'Distance, price and battery level matter most, but their order of importance depends on the vehicle type.',
+          'The list shows the most important details for each vehicle type.',
+        ],
+      ]}
+    />
+  </Section>
+
+  <Section headline="Translate findings into design">
+    The new design combines a list with a map. I leaned into a layout to quickly compare and find the best option
+    nearby, directly on the home screen.
+    <CaseNotes
+      slot="below"
+      image={scooters}
+      alt="List of scooters below a map of Alexanderplatz"
+
+      notes={[
+        {
+          headline: 'Choose a mode',
+          text: 'Swipe the list to switch between public transport, scooters, bikes and cars.',
+          x: 100,
+          y: 51,
+        },
+        {
+          headline: 'Compare what matters',
+          text: 'Range, price and distance of every vehicle at a glance.',
+          x: 0,
+          y: 68,
+        },
+        {
+          headline: 'Check on the map',
+          text: 'The map gives a better spatial understanding of what is close.',
+          x: 0,
+          y: 24,
+        },
+        {
+          headline: 'Refine when needed',
+          text: 'Detailed filters moved into a menu to keep the screen focused.',
+          x: 100,
+          y: 8,
+        },
+      ]}
+    />
+  </Section>
+
+  <Section headline="Complex filters for edge cases">
+    More specialized options like detailed filters would clutter the screen and mostly appeared to be edge cases, so I
+    moved them into a menu. Active filters are highlighted by a prominent badge and spelled out in the vehicle list.
+    <CaseImages slot="below" images={[filter, filtered]} alt="Filter menu and the filtered list of scooters" />
+  </Section>
+
+  <Section headline="Bikes work differently">
+    During testing I noticed that selecting a bike follows different criteria. Shared bikes are mostly organized in
+    stations, and many users had bad experiences with broken ones. So they look for a station with as many bikes as
+    possible, not for one specific bike. I created a new design to match this mental model: stations first, bikes
+    second.
+    <CaseImages
+      slot="below"
+      images={[bikes, station, bike]}
+      alt="From the list of bike stations to one station and one bike"
+    />
+  </Section>
+
+  <div class="container">
+    <CaseCredits>Christian Behrens, Sorin Oprisor, Inga Bartschick</CaseCredits>
+  </div>
+
+  <NextProject {...projects.hek} />
+</Layout>

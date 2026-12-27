@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/PortraitDaniel.jpg';
+---
+
+<div class="hero" data-scroll-to="expertise">
+  <div class="content container" data-reveal-group>
+    <Image class="portrait" src={portrait} alt="Portrait of Daniel Büker" quality={90} loading="eager" data-reveal />
+    <div class="text">
+      <h1 class="text-headline" data-reveal>
+        Hi, I am Daniel. Let’s turn your vision into a lovable, impactful product.
+      </h1>
+      <p class="text-body-regular" data-reveal>
+        Digital product designer, AI-driven, team player. I partner with clients and agencies to bring order to complex
+        ideas and help them create successful products.
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Mobile: one column, portrait above the text.
+     From tablet on: two columns, text left, portrait right, vertically centered. */
+  .content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-40);
+    padding-top: var(--space-80);
+  }
+
+  .portrait {
+    max-width: 240px;
+    border-radius: var(--radius);
+  }
+
+  .text {
+    display: grid;
+    row-gap: var(--space-24);
+  }
+
+  @media (min-width: 768px) {
+    .content {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+    }
+
+    .portrait {
+      order: 1;
+      justify-self: end;
+      max-width: 300px;
+    }
+  }
+
+  /* Desktop: the intro fills the first screen */
+  @media (min-width: 1024px) {
+    .hero {
+      display: flex;
+      align-items: center;
+      min-height: calc(100svh - var(--menu-height));
+    }
+
+    .content {
+      padding-top: var(--space-40);
+      padding-bottom: var(--space-40);
+    }
+  }
+</style>

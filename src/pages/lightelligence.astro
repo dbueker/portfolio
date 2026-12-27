@@ -1,0 +1,108 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import HeaderImages from '../components/HeaderImages.astro';
+import CaseHook from '../components/CaseHook.astro';
+import TextRow from '../components/TextRow.astro';
+import Section from '../components/Section.astro';
+import CaseArtwork from '../components/CaseArtwork.astro';
+import CaseCredits from '../components/CaseCredits.astro';
+import NextProject from '../components/NextProject.astro';
+import { projects } from '../projects';
+import Lightelligence1A from '../assets/Lightelligence1A.jpg';
+import Lightelligence1B from '../assets/Lightelligence1B.jpg';
+import Lightelligence2A from '../assets/Lightelligence2A.jpg';
+import Lightelligence2B from '../assets/Lightelligence2B.jpg';
+import Lightelligence3A from '../assets/Lightelligence3A.jpg';
+import Lightelligence3B from '../assets/Lightelligence3B.jpg';
+---
+
+<Layout title="OSRAM Lightelligence" description={projects.lightelligence.text}>
+  <Header
+    subtitle="OSRAM Lightelligence — 2019 — deepblue networks"
+    title="Web app and design system for a scalable IoT platform"
+  >
+    <HeaderImages
+      images={[Lightelligence1A, Lightelligence1B]}
+      alt="Start page of the Lightelligence web app, next to charts and components for smart buildings"
+    />
+  </Header>
+
+  <Section headline="In short">
+    <div slot="below">
+      <TextRow headline="Context">
+        Lightelligence was OSRAM’s platform to create custom IoT applications. Its main use case was facility
+        management: sensors and other devices worked together with our web app to operate smart buildings.
+      </TextRow>
+      <TextRow headline="Problem">
+        OSRAM’s clients put together their own applications, for very different industries. All of them should benefit
+        from a uniform user experience.
+      </TextRow>
+      <TextRow headline="Direction">
+        Build one scalable design system for an IoT toolkit, and thorough documentation that enables OSRAM to support
+        their clients with minimum effort.
+      </TextRow>
+      <TextRow headline="My role">
+        In a small task force, I shaped many core components of the design system and its documentation, and delivered
+        the basis for a plug-and-play toolkit to develop IoT applications.
+      </TextRow>
+      <TextRow headline="Outcome">
+        <strong>
+          Our design system became the basis for our own work and for the developers at OSRAM when it came to designing
+          IoT applications.
+        </strong>
+        Unfortunately, OSRAM was sold during the development process, and the final launch never happened.
+      </TextRow>
+    </div>
+  </Section>
+
+  <CaseHook>
+    <span>Keep reading</span> if you want to learn how Lightelligence taught me to go back to the basics of system
+    design.
+  </CaseHook>
+
+  <Section headline="One system for every application">
+    A scalable platform demands a lot of flexibility, so an atomic design system was the ideal foundation. Colors and
+    type form components, components form patterns, and clients combine them into their own applications.
+    <Fragment slot="below">
+      <CaseArtwork
+        images={[Lightelligence2A, Lightelligence2B]}
+        alt="Colors, components and type styles of the design system"
+        stacked
+      />
+      <div>
+        <TextRow headline="Single source of truth">
+          Designers, developers and the product owner shared one documented design system. This made it easy to
+          communicate across barriers and time zones.
+        </TextRow>
+        <TextRow headline="Rapid QA sessions">
+          We worked in an agile environment and reviewed the results in quick sessions with the external development
+          teams.
+        </TextRow>
+      </div>
+    </Fragment>
+  </Section>
+
+  <Section headline="Developers are users, too">
+    Our user group did not only consist of facility managers, but also of the developers who put together custom
+    applications with our components. To increase their trust in the platform, we emphasized previews of complex
+    settings and a clear feedback system.
+    <CaseArtwork
+      slot="below"
+      images={[Lightelligence3A, Lightelligence3B]}
+      alt="Permissions of an application with a summary, a preview, a warning and a confirmation"
+    />
+  </Section>
+
+  <Section headline="Reflection">
+    <p>
+      I learned a lot: about creating reliable systems, about agile work in decentralized teams and about designing a
+      highly technical product. Designing for a toolkit that can create a large range of applications required me to
+      step back and think about the basics of reusable components. How generic can this component be? Does it need
+      guardrails for a specific industry? This is what I consider to be true system design.
+    </p>
+    <CaseCredits slot="below">Jan Stricker, Fabian Heussner, Timon Hass</CaseCredits>
+  </Section>
+
+  <NextProject {...projects.streckenagent} />
+</Layout>
