@@ -1,0 +1,153 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import HeaderImages from '../components/HeaderImages.astro';
+import CaseHook from '../components/CaseHook.astro';
+import TextRow from '../components/TextRow.astro';
+import Section from '../components/Section.astro';
+import CaseImages from '../components/CaseImages.astro';
+import CaseNotes from '../components/CaseNotes.astro';
+import CaseTable from '../components/CaseTable.astro';
+import CaseCredits from '../components/CaseCredits.astro';
+import NextProject from '../components/NextProject.astro';
+import { projects } from '../projects';
+import { curves } from '../gradients';
+import HEK1A from '../assets/HEK1A.jpg';
+import HEK1B from '../assets/HEK1B.jpg';
+import home from '../assets/cases/hek-home.png';
+import news from '../assets/cases/hek-news.png';
+import more from '../assets/cases/hek-more.png';
+import sheet from '../assets/cases/hek-sheet.png';
+
+const curve = curves(projects.hek.gradient);
+---
+
+<Layout title="HEK Service App" description={projects.hek.text}>
+  <Header
+    subtitle="HEK Service App — 2021 — deepblue networks"
+    title="Updating a digital companion for health insurance"
+  >
+    <HeaderImages images={[HEK1A, HEK1B]} alt="Four screens of the HEK Service App: home, profile, guide and more" />
+  </Header>
+
+  <Section headline="In short">
+    <div slot="below">
+      <TextRow headline="Context">
+        The HEK Service App provides easy access to health insurance services. For HEK, the app is also an important
+        asset to win new clients.
+      </TextRow>
+      <TextRow headline="Problem">
+        It is not obvious which services are covered and how to claim them. As the range of services grew over the
+        years, the app needed a fresh overall concept to enable users to find the services they need.
+      </TextRow>
+      <TextRow headline="Direction">
+        Cost and time pressure ruled out direct user feedback. So we planned a redesign based on benchmarking and design
+        heuristics, to bring personal contact and digital services together in one place.
+      </TextRow>
+      <TextRow headline="My role">
+        I co-led UX and UI from the beginning of the project. We took care of the design process from start to finish
+        and handed over the results to an external development team.
+      </TextRow>
+      <TextRow headline="Impact">
+        <strong>The average App Store rating increased from 2.5 to 3.7 (as of December 27, 2026).</strong>
+        People can explore the app without registering. Members reach documents, chat and personal contact from the
+        first screen.
+      </TextRow>
+    </div>
+  </Section>
+
+  <CaseHook>
+    Want to know how we got the best possible result on a small budget and without user feedback? <span>Read on.</span>
+  </CaseHook>
+
+  <Section headline="Working with what we had">
+    Due to cost and time pressure, the redesign had to happen without direct user feedback. So we found four other ways
+    to make good decisions.
+    <div slot="below">
+      <TextRow headline="Usage statistics">
+        A statistical evaluation of the most used services was the only user data available to us.
+      </TextRow>
+      <TextRow headline="Benchmarking">
+        We looked at how other apps solve similar tasks and compared them with the HEK Service App.
+      </TextRow>
+      <TextRow headline="Design heuristics">
+        We applied established usability principles to the structure and the screens of the app.
+      </TextRow>
+      <TextRow headline="Challenging the direction">
+        After the first drafts, we invited all stakeholders at HEK to a big discussion to challenge our direction, since
+        users could not do it for us.
+      </TextRow>
+    </div>
+  </Section>
+
+  <Section headline="Two taps to the service you need">
+    The usage statistics showed us which services people use most. We restructured the app around them and made them
+    directly accessible from the home screen. Now it only takes two taps to get to the service in question.
+    <CaseNotes
+      slot="below"
+      image={home}
+      alt="Home screen of the HEK Service App"
+      color={curve.left}
+      notes={[
+        {
+          headline: 'Mailbox',
+          text: 'The status of all documents is visible at a glance, and one button opens the mailbox.',
+          x: 0,
+          y: 33,
+        },
+        {
+          headline: 'Personal contact',
+          text: 'The way to a person at HEK starts right on the home screen.',
+          x: 100,
+          y: 53,
+        },
+        { headline: 'Messenger', text: 'The new chat has its own tile and shows unread messages.', x: 0, y: 68 },
+        { headline: 'Document services', text: 'The most used services have their own shortcuts.', x: 100, y: 84 },
+      ]}
+    />
+  </Section>
+
+  <Section headline="A decision: basic and smart">
+    The app should be explorable for everyone, regardless of being a member of the HEK. So our concept includes two
+    versions. The basic version works without registering, minus the exclusive features. This way, the app also helps
+    HEK to win new clients.
+    <Fragment slot="below">
+      <CaseImages images={[sheet]} alt="Sheet that explains the benefits of the smart version" color={curve.right} />
+      <CaseTable
+        columns={['Basic', 'Smart']}
+        rows={[
+          ['Scan and send documents', 'Fully digital mailbox'],
+          ['Hotline, callback, text and video chat', 'Secure messenger and digital letters'],
+          ['Request certificates', 'Create certificates in the app'],
+          ['Overview of services and emergency contacts', 'Insurance data, contact and bank details'],
+        ]}
+      />
+    </Fragment>
+  </Section>
+
+  <Section headline="Readable for a large audience">
+    To meet accessibility standards for a large audience, we emphasized strong contrasts and integrated native elements
+    where possible. This makes the elements scalable, so they work with every scaling setting of the operating system.
+    <CaseImages
+      slot="below"
+      images={[news, more]}
+      alt="Guide and settings with large headlines and strong contrasts"
+      color={curve.center}
+    />
+  </Section>
+
+  <Section headline="Reflection">
+    <p>
+      User feedback remains irreplaceable. Despite the tight budget, we found alternatives to build in good usability,
+      accessibility and a modern brand appearance. Internal tests, the check-in with the stakeholders and an increase in
+      positive App Store reviews after the launch confirmed this.
+    </p>
+    <p>
+      Still, I would not go this way again. Rapid prototyping with AI workflows has come so far that I would test the
+      app with users from outside the field, even under cost pressure, to minimize the risk of wrong assumptions.
+    </p>
+    <CaseCredits slot="below">Robert Stoof, Anja Schutz</CaseCredits>
+  </Section>
+
+  <NextProject {...projects.lightelligence} />
+</Layout>

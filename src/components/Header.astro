@@ -1,0 +1,33 @@
+---
+interface Props {
+  title: string;
+  subtitle: string;
+}
+
+const { title, subtitle } = Astro.props;
+---
+
+<div class="header">
+  <div class="container" data-reveal-group>
+    <p class="text-body-regular" data-reveal>
+      {subtitle}
+    </p>
+    <h1 class="text-title" data-reveal>
+      {title}
+    </h1>
+  </div>
+  <slot />
+</div>
+
+<style>
+  .header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-80);
+    padding-top: var(--space-80);
+  }
+
+  .text-title {
+    margin-top: var(--space-40);
+  }
+</style>

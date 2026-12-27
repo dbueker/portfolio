@@ -1,0 +1,68 @@
+---
+const blue = 'var(--blue)';
+const orange = 'var(--orange)';
+const mint = 'var(--mint)';
+
+// Every dot has an angle (degrees) and a distance from the center: first scattered, then in
+// the 3 x 3 grid, where every color has its own row. The values are chosen so that the dots
+// never touch on their way.
+const dots = [
+  { color: blue, scattered: [-354, 60], grid: [-135, 113] },
+  { color: blue, scattered: [-175, 100], grid: [-90, 80] },
+  { color: blue, scattered: [-315, 178], grid: [-45, 113] },
+  { color: orange, scattered: [-53, 103], grid: [180, 80] },
+  { color: orange, scattered: [-265, 77], grid: [0, 0] },
+  { color: orange, scattered: [-227, 176], grid: [0, 80] },
+  { color: mint, scattered: [-41, 168], grid: [135, 113] },
+  { color: mint, scattered: [-136, 172], grid: [90, 80] },
+  { color: mint, scattered: [-123, 40], grid: [45, 113] },
+];
+---
+
+<svg viewBox="0 0 400 400" role="img" aria-label="Scattered dots form a clear structure">
+  <g transform="translate(200 200)">
+    {dots.map(({ color, scattered, grid }) => (
+      <circle
+        r="16"
+        fill={color}
+        style={`--angle: ${scattered[0]}deg; --distance: ${scattered[1]}px; --grid-angle: ${grid[0]}deg; --grid-distance: ${grid[1]}px`}
+      />
+    ))}
+  </g>
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+  }
+
+  circle {
+    transform: rotate(var(--grid-angle)) translateX(var(--grid-distance));
+    animation: arrange 6s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+  }
+
+  /* The dots keep turning in the same direction: into the grid, and on to where they started */
+  @keyframes arrange {
+    0%,
+    8% {
+      transform: rotate(var(--angle)) translateX(var(--distance));
+    }
+
+    46%,
+    62% {
+      transform: rotate(var(--grid-angle)) translateX(var(--grid-distance));
+    }
+
+    100% {
+      transform: rotate(calc(var(--angle) + 360deg)) translateX(var(--distance));
+    }
+  }
+
+  /* Stands still as a grid */
+  @media (prefers-reduced-motion: reduce) {
+    circle {
+      animation: none;
+    }
+  }
+</style>

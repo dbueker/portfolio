@@ -1,0 +1,92 @@
+---
+/* Custom mouse cursor: a small dot on the whole site. Over an element with data-scroll-to="id"
+   it grows into a circle with the word SCROLL, and a click scrolls to that id.
+   Only on desktop screens with a mouse. */
+---
+
+<div class="cursor text-body-tiny" aria-hidden="true" data-cursor transition:persist>
+  <span>SCROLL</span>
+</div>
+
+<script>
+  import { smoothScroll } from '../scripts/smoothScroll';
+
+  // Same condition as the media query below
+  const desktopWithMouse = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+
+  const getCursor = () => document.querySelector<HTMLElement>('[data-cursor]')!;
+
+  document.addEventListener('pointermove', (event) => {
+    const cursor = getCursor();
+    cursor.style.translate = `${event.clientX}px ${event.clientY}px`;
+    cursor.dataset.visible = '';
+  });
+
+  // The mouse leaves the browser window
+  document.documentElement.addEventListener('pointerleave', () => {
+    delete getCursor().dataset.visible;
+  });
+
+  document.addEventListener('click', (event) => {
+    const area = (event.target as Element).closest<HTMLElement>('[data-scroll-to]');
+    if (area && desktopWithMouse.matches) {
+      smoothScroll(document.getElementById(area.dataset.scrollTo!));
+    }
+  });
+</script>
+
+<style>
+  .cursor {
+    display: none;
+  }
+
+  @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+    /* Hide the normal cursor, but only while the custom one is visible */
+    :global(html:has([data-cursor][data-visible]) *) {
+      cursor: none !important;
+    }
+
+    /* The blend mode inverts what is behind the cursor: black on the light background,
+       light on black. The black text lets the background through. */
+    .cursor {
+      --size: 8px;
+      display: grid;
+      place-items: center;
+      position: fixed;
+      top: calc(var(--size) / -2);
+      left: calc(var(--size) / -2);
+      z-index: 100;
+      width: var(--size);
+      height: var(--size);
+      overflow: hidden;
+      border-radius: var(--radius-round);
+      background: var(--light);
+      color: var(--dark);
+      mix-blend-mode: difference;
+      pointer-events: none;
+      visibility: hidden;
+      transition:
+        width var(--hover) var(--ease),
+        height var(--hover) var(--ease),
+        top var(--hover) var(--ease),
+        left var(--hover) var(--ease);
+    }
+
+    .cursor[data-visible] {
+      visibility: visible;
+    }
+
+    span {
+      opacity: 0;
+      transition: opacity var(--fast) var(--ease);
+    }
+
+    :global(html:has([data-scroll-to]:hover)) .cursor {
+      --size: 80px;
+    }
+
+    :global(html:has([data-scroll-to]:hover)) span {
+      opacity: 1;
+    }
+  }
+</style>

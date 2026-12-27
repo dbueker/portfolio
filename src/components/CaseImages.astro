@@ -1,0 +1,58 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  images: ImageMetadata[];
+  /** Describes what the images show */
+  alt: string;
+  /** Background of the tile, grey by default */
+  color?: string;
+}
+
+const { images, alt, color = 'var(--tile)' } = Astro.props;
+---
+
+<div class="tile phones" style={`background: ${color}`} data-reveal>
+  {images.map((image, index) => (
+    <Image
+      src={image}
+      alt={index === 0 ? alt : ''}
+      widths={[300, 450, 600]}
+      sizes="(min-width: 768px) 280px, 60vw"
+      quality={90}
+    />
+  ))}
+</div>
+
+<style>
+  /* Phones keep their size. On small screens they can be swiped sideways. */
+  .phones {
+    display: flex;
+    align-items: center;
+    gap: var(--space-24);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .phones :global(img) {
+    flex: none;
+    width: min(240px, 60vw);
+    margin: 0 auto;
+    scroll-snap-align: center;
+  }
+
+  @media (min-width: 768px) {
+    .phones {
+      justify-content: center;
+      gap: 6%;
+    }
+
+    .phones :global(img) {
+      flex: 0 1 260px;
+      width: 0;
+      margin: 0;
+    }
+  }
+</style>

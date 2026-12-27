@@ -1,0 +1,72 @@
+---
+import DesignAnimation from './DesignAnimation.astro';
+import ResearchAnimation from './ResearchAnimation.astro';
+import Section from './Section.astro';
+import StrategyAnimation from './StrategyAnimation.astro';
+
+const areas = [
+  {
+    headline: 'Strategic partnership',
+    text: 'I conduct workshops that will help us challenge your vision and translate it into an action plan.',
+    Animation: StrategyAnimation,
+  },
+  {
+    headline: 'Research & validate',
+    text: 'Utilizing AI for rapid prototyping, we will get fast and meaningful user feedback to move in the right direction.',
+    Animation: ResearchAnimation,
+  },
+  {
+    headline: 'Design & ship',
+    text: 'AI-assisted product design has made big steps towards development. In collaboration with development, we will define the right deliverables.',
+    Animation: DesignAnimation,
+  },
+];
+---
+
+<Section headline="Expertise" id="expertise">
+  <div class="items" slot="below">
+    {areas.map(({ headline, text, Animation }, index) => (
+      <div data-reveal-group>
+        <div class="visual" data-reveal>
+          <Animation />
+        </div>
+        <h3 class="text-body-medium" data-reveal>
+          <span>{String(index + 1).padStart(2, '0')}</span> {headline}
+        </h3>
+        <p class="text-body-regular" data-reveal>
+          {text}
+        </p>
+      </div>
+    ))}
+  </div>
+</Section>
+
+<style>
+  .items {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-64) var(--space-24);
+  }
+
+  .visual {
+    aspect-ratio: 1;
+    overflow: hidden;
+    margin-bottom: var(--space-24);
+    border-radius: var(--radius);
+    background: var(--tile);
+  }
+
+  h3 {
+    margin-bottom: var(--space-8);
+  }
+
+  span {
+    color: var(--grey);
+  }
+
+  @media (min-width: 768px) {
+    .items {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -1,0 +1,87 @@
+---
+interface Props {
+  /** Two column headlines, e.g. ['What we learned', 'What I changed'] */
+  columns: [string, string];
+  rows: [string, string][];
+}
+
+const { columns, rows } = Astro.props;
+---
+
+<table data-reveal>
+  <thead>
+    <tr>
+      {columns.map((column) => (
+        <th class="text-body-medium" scope="col">
+          {column}
+        </th>
+      ))}
+    </tr>
+  </thead>
+  <tbody>
+    {rows.map((row) => (
+      <tr>
+        {row.map((cell, index) => (
+          <td class="text-body-regular" data-column={columns[index]}>
+            {cell}
+          </td>
+        ))}
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  tr {
+    border-bottom: 1px solid var(--divider);
+  }
+
+  th,
+  td {
+    padding: var(--space-24) var(--space-24) var(--space-24) 0;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  td:last-child {
+    color: var(--dark);
+  }
+  /* Small screens: the two cells of a row are below each other, each with the headline of its column */
+  @media (max-width: 767px) {
+    table,
+    tbody,
+    tr,
+    td {
+      display: block;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tr:first-child {
+      border-top: 1px solid var(--divider);
+    }
+
+    td {
+      padding: 0 0 var(--space-24);
+    }
+
+    td:first-child {
+      padding: var(--space-24) 0 var(--space-16);
+    }
+
+    td::before {
+      content: attr(data-column);
+      display: block;
+      color: var(--dark);
+      font-weight: 500;
+    }
+  }
+</style>
