@@ -11,29 +11,12 @@
 </p>
 
 <style>
-  /* Registered as percentages, otherwise the browser could not animate the positions of the colors */
-  @property --orange-x {
+  /* The height of the orange, the mint mirrors it. Registered as a percentage, otherwise the browser
+     could not animate it. */
+  @property --height {
     syntax: '<percentage>';
     inherits: false;
-    initial-value: 95%;
-  }
-
-  @property --orange-y {
-    syntax: '<percentage>';
-    inherits: false;
-    initial-value: 20%;
-  }
-
-  @property --mint-x {
-    syntax: '<percentage>';
-    inherits: false;
-    initial-value: 5%;
-  }
-
-  @property --mint-y {
-    syntax: '<percentage>';
-    inherits: false;
-    initial-value: 90%;
+    initial-value: 50%;
   }
 
   p {
@@ -42,70 +25,51 @@
 
   /* Only on screens: printers leave out backgrounds, and the text would be invisible */
   @media screen {
-    /* Blue leads, so that the text always stays readable. The orange is a bit darker than --orange
-       and the mint half transparent for the same reason. */
+    /* Blue connects the other two colors, so that the text always stays readable. The orange is a bit
+       darker than --orange and the mint half transparent for the same reason. */
     span {
       display: block;
       width: fit-content;
       /* Room for letters that reach below the line */
       padding-bottom: 0.1em;
-      background:
-        radial-gradient(38% 70% at var(--orange-x) var(--orange-y), rgb(254 100 23 / 85%), transparent),
+      background-color: var(--blue);
+      background-image:
+        radial-gradient(36% 95% at 50% var(--height), rgb(254 100 23 / 85%) 10%, transparent),
         radial-gradient(
-          42% 75% at var(--mint-x) var(--mint-y),
-          color-mix(in srgb, var(--mint) 50%, transparent),
+          36% 95% at 50% calc(100% - var(--height)),
+          color-mix(in srgb, var(--mint) 50%, transparent) 10%,
           transparent
-        ),
-        var(--blue);
+        );
+      /* Wider than the text and repeated, so that one color follows the other */
+      background-size: 150% 100%;
+      background-position:
+        300% 0,
+        450% 0;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      /* Different durations, so that the movement never looks the same */
       animation:
-        orange-x 5.5s ease-in-out infinite alternate,
-        orange-y 4s ease-in-out infinite alternate,
-        mint-x 6.5s ease-in-out infinite alternate,
-        mint-y 4.5s ease-in-out infinite alternate;
+        flow 12s linear infinite,
+        sway 5s ease-in-out infinite alternate;
     }
   }
 
-  @keyframes orange-x {
-    from {
-      --orange-x: 95%;
-    }
-
+  /* Moves both colors to the right by exactly one repetition, so that the loop has no visible jump */
+  @keyframes flow {
     to {
-      --orange-x: 60%;
+      background-position:
+        0% 0,
+        150% 0;
     }
   }
 
-  @keyframes orange-y {
+  @keyframes sway {
     from {
-      --orange-y: 0%;
+      --height: 15%;
     }
 
     to {
-      --orange-y: 75%;
-    }
-  }
-
-  @keyframes mint-x {
-    from {
-      --mint-x: 5%;
-    }
-
-    to {
-      --mint-x: 40%;
-    }
-  }
-
-  @keyframes mint-y {
-    from {
-      --mint-y: 100%;
-    }
-
-    to {
-      --mint-y: 30%;
+      --height: 85%;
     }
   }
 
