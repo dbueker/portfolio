@@ -80,7 +80,9 @@ const sizes = ({ width }: Layer) => `(min-width: 768px) ${Math.round(width * 2.8
     left: calc(var(--left) * 1cqw);
     width: calc(var(--width) * 1cqw);
     border-radius: calc(var(--radius) * 1cqw);
-    transition: translate var(--slow) var(--ease);
+    /* The centre of the tile, so that screen and elements grow together */
+    transform-origin: calc((50 - var(--left)) * 1cqw) calc((50 - var(--top)) * 1cqw);
+    transition: scale var(--open-duration) var(--open-curve);
   }
 
   .preview :global(.screen) {
@@ -89,6 +91,8 @@ const sizes = ({ width }: Layer) => `(min-width: 768px) ${Math.round(width * 2.8
 
   /* Follows the outline of the picture, some elements are not rectangular */
   .preview :global(.element) {
+    /* The elements follow the screen */
+    transition-delay: 0.1s;
     filter: drop-shadow(0 10px 16px rgb(0 0 0 / 0.22)) drop-shadow(0 1px 3px rgb(0 0 0 / 0.14));
   }
 
@@ -103,12 +107,8 @@ const sizes = ({ width }: Layer) => `(min-width: 768px) ${Math.round(width * 2.8
   }
 
   @media (min-width: 768px) and (hover: hover) {
-    :global(a:hover) .preview :global(.screen) {
-      translate: 0 -10px;
-    }
-
-    :global(a:hover) .preview :global(.element) {
-      translate: 12px 0;
+    :global(a:hover) .preview :global(img) {
+      scale: 1.05;
     }
   }
 </style>
