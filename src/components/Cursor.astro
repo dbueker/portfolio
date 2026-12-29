@@ -102,11 +102,6 @@
       --size: 108px;
       mix-blend-mode: difference;
       opacity: 0;
-      scale: 0.2;
-      animation: orbit 3.14s infinite paused;
-      transition:
-        opacity var(--hover) var(--ease),
-        scale var(--hover) var(--ease);
     }
 
     .orbit::before {
@@ -134,46 +129,40 @@
     }
 
     :global(html:has([data-scroll-to]:hover)) .orbit {
-      opacity: 1;
-      scale: 1;
-      animation-play-state: running;
+      animation: orbit 6.25s infinite;
     }
   }
 
-  /* One round, starting at the top. The curves fit together, so the speed never jumps. */
+  /* Hidden for 5 seconds (80%), then one round from top to top. Starts over with every hover. */
   @keyframes orbit {
-    /* First 5% of the way: very slow */
-    0% {
-      rotate: 0deg;
-      animation-timing-function: linear;
-    }
-
     /* Speeds up until 2/3 of the way */
-    31.8% {
-      rotate: 18deg;
-      animation-timing-function: cubic-bezier(0.333, 0.015, 0.667, 0.351);
+    0%,
+    80% {
+      rotate: 0deg;
+      opacity: 0;
+      animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.307);
     }
 
-    /* Slows down smoothly */
-    49% {
+    82%,
+    98% {
+      opacity: 1;
+    }
+
+    /* Slows down smoothly, at the same speed where the two curves meet */
+    90% {
       rotate: 240deg;
-      animation-timing-function: cubic-bezier(0.2, 0.952, 0.5, 0.946);
-    }
-
-    /* Last 5% of the way: very slow */
-    68.2% {
-      rotate: 342deg;
-      animation-timing-function: linear;
+      animation-timing-function: cubic-bezier(0.2, 0.833, 0.5, 1);
     }
 
     100% {
       rotate: 360deg;
+      opacity: 0;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .orbit {
-      animation: none;
+      display: none;
     }
   }
 </style>
