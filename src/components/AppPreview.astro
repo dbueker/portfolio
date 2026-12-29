@@ -11,6 +11,8 @@ interface Layer {
   left: number;
   top: number;
   radius?: number;
+  /** Without a shadow, for elements that are not on a card */
+  flat?: boolean;
 }
 
 export interface Props {
@@ -45,7 +47,7 @@ const sizes = ({ width }: Layer) => `(min-width: 768px) ${Math.round(width * 2.8
   </div>
   {elements.map((element) => (
     <Image
-      class="element"
+      class:list={['element', { flat: element.flat }]}
       src={element.image}
       alt=""
       widths={[150, 300, 450, 600]}
@@ -88,6 +90,10 @@ const sizes = ({ width }: Layer) => `(min-width: 768px) ${Math.round(width * 2.8
   /* Follows the outline of the picture, some elements are not rectangular */
   .preview :global(.element) {
     filter: drop-shadow(0 10px 16px rgb(0 0 0 / 0.22)) drop-shadow(0 1px 3px rgb(0 0 0 / 0.14));
+  }
+
+  .preview :global(.element.flat) {
+    filter: none;
   }
 
   @media (max-width: 767.98px) {
