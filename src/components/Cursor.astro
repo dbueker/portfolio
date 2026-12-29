@@ -102,7 +102,7 @@
       --size: 88px;
       opacity: 0;
       scale: 0.2;
-      animation: orbit 3.14s infinite paused;
+      animation: orbit 2.93s infinite paused;
       transition:
         opacity var(--hover) var(--ease),
         scale var(--hover) var(--ease);
@@ -146,20 +146,26 @@
       animation-timing-function: linear;
     }
 
-    /* Speeds up until 2/3 of the way */
-    31.8% {
+    /* Shoots off: reaches full speed in about 0.1 seconds */
+    34.1% {
       rotate: 18deg;
-      animation-timing-function: cubic-bezier(0.333, 0.015, 0.667, 0.351);
+      animation-timing-function: cubic-bezier(0.333, 0.015, 0.667, 0.348);
+    }
+
+    /* Full speed until 2/3 of the way */
+    37.9% {
+      rotate: 63deg;
+      animation-timing-function: linear;
     }
 
     /* Slows down smoothly */
-    49% {
+    45.4% {
       rotate: 240deg;
       animation-timing-function: cubic-bezier(0.2, 0.952, 0.5, 0.946);
     }
 
     /* Last 5% of the way: very slow */
-    68.2% {
+    65.9% {
       rotate: 342deg;
       animation-timing-function: linear;
     }
