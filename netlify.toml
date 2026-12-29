@@ -4,9 +4,3 @@
 
 [build.environment]
   NODE_VERSION = "22"
-
-# The old website had a page /about
-[[redirects]]
-  from = "/about"
-  to = "/"
-  status = 301
