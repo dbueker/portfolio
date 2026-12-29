@@ -97,10 +97,11 @@
     }
 
     /* Invisible square around the circle. It turns and carries the dot at the middle of its top edge.
-       The dot inverts what is behind it, like the circle. */
+       The dot inverts what is behind it, like the circle. The mask hides it inside of the 80px circle. */
     .orbit {
       --size: 108px;
       mix-blend-mode: difference;
+      mask: radial-gradient(circle, transparent 40px, black 40px);
       opacity: 0;
     }
 
@@ -129,34 +130,50 @@
     }
 
     :global(html:has([data-scroll-to]:hover)) .orbit {
+      opacity: 1;
       animation: orbit 6.25s infinite;
+    }
+
+    :global(html:has([data-scroll-to]:hover)) .orbit::before {
+      animation: spiral 6.25s infinite;
     }
   }
 
-  /* Hidden for 5 seconds (80%), then one round from top to top. Starts over with every hover. */
+  /* The dot waits inside of the circle for 5 seconds (80%). Then it makes 1 3/8 rounds,
+     while "spiral" moves it out of the circle and back in. Starts over with every hover. */
   @keyframes orbit {
     /* Speeds up until 2/3 of the way */
     0%,
     80% {
       rotate: 0deg;
-      opacity: 0;
-      animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.307);
+      animation-timing-function: cubic-bezier(0.333, 0.095, 0.667, 0.343);
     }
 
-    82%,
-    98% {
-      opacity: 1;
-    }
-
-    /* Slows down smoothly, at the same speed where the two curves meet */
-    90% {
-      rotate: 240deg;
-      animation-timing-function: cubic-bezier(0.2, 0.833, 0.5, 1);
+    /* Slows down, at the same speed where the two curves meet */
+    93% {
+      rotate: 330deg;
+      animation-timing-function: cubic-bezier(0.333, 0.707, 0.667, 0.873);
     }
 
     100% {
-      rotate: 360deg;
-      opacity: 0;
+      rotate: 495deg;
+    }
+  }
+
+  @keyframes spiral {
+    0%,
+    80% {
+      translate: 0 18px;
+      animation-timing-function: cubic-bezier(0.33, 0.52, 0.67, 1);
+    }
+
+    92% {
+      translate: 0 0;
+      animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.48);
+    }
+
+    100% {
+      translate: 0 18px;
     }
   }
 
