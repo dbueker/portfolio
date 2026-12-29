@@ -1,13 +1,26 @@
-import streckenagent from './assets/DBStreckenagentTeaser.png';
-import hek from './assets/HEKTeaser.png';
-import lightelligence from './assets/LightelligenceTeaser.png';
+import dbScooters from './assets/cases/db-scooters.png';
+import dbStation from './assets/teaser/db-station.png';
+import dbScooter from './assets/teaser/db-scooter.png';
+import hekHome from './assets/cases/hek-home.png';
+import hekMessenger from './assets/teaser/hek-messenger.png';
+import osramApp from './assets/teaser/osram-app.png';
+import osramPower from './assets/teaser/osram-power.png';
+import osramDevices1 from './assets/teaser/osram-devices-1.png';
+import osramDevices2 from './assets/teaser/osram-devices-2.png';
+import osramDevices3 from './assets/teaser/osram-devices-3.png';
 
 // Used by the teasers on the home page, and by the header and the "Next project" teaser of the case studies
 export const projects = {
   streckenagent: {
     href: '/streckenagent',
     color: '#061350',
-    image: streckenagent,
+    preview: {
+      screen: { image: dbScooters, width: 70, left: 11, top: 14, radius: 9 },
+      elements: [
+        { image: dbStation, width: 84, left: 32, top: 50 },
+        { image: dbScooter, width: 79, left: 26, top: 81, radius: 1.8 },
+      ],
+    },
     client: 'Deutsche Bahn',
     project: 'Streckenagent',
     text: 'Designed the shared transport experience for Germany’s second most used mobility app.',
@@ -17,7 +30,10 @@ export const projects = {
     color: '#51bcff',
     // The two blues of the gradients behind the screens, see gradients.ts
     gradient: { light: '#d3eeff', strong: '#a9dcff' },
-    image: hek,
+    preview: {
+      screen: { image: hekHome, width: 70, left: 11, top: 14, radius: 9 },
+      elements: [{ image: hekMessenger, width: 48, left: 64, top: 54, radius: 1.8 }],
+    },
     client: 'HEK',
     project: 'Service App',
     text: 'Co-led the design refresh of structure and UI. Created clarity in a highly regulated environment.',
@@ -25,7 +41,15 @@ export const projects = {
   lightelligence: {
     href: '/lightelligence',
     color: '#ff6600',
-    image: lightelligence,
+    preview: {
+      screen: { image: osramApp, width: 116, left: -27, top: 22, radius: 3.5 },
+      elements: [
+        { image: osramPower, width: 41, left: 71, top: 9, radius: 1.8 },
+        { image: osramDevices1, width: 54, left: 48, top: 65, radius: 1.8 },
+        { image: osramDevices2, width: 54, left: 53, top: 76, radius: 1.8 },
+        { image: osramDevices3, width: 54, left: 58, top: 87, radius: 1.8 },
+      ],
+    },
     client: 'OSRAM',
     project: 'Lightelligence',
     text: 'Helped build a scalable design system for custom IoT applications.',

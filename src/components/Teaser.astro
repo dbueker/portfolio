@@ -1,29 +1,22 @@
 ---
-import type { ImageMetadata } from 'astro';
-import { Image } from 'astro:assets';
+import type { ComponentProps } from 'astro/types';
+import AppPreview from './AppPreview.astro';
 
 interface Props {
   href: string;
   color: string;
-  image: ImageMetadata;
+  preview: ComponentProps<typeof AppPreview>;
   client: string;
   project: string;
   text: string;
 }
 
-const { href, color, image, client, project, text } = Astro.props;
+const { href, color, preview, client, project, text } = Astro.props;
 ---
 
 <a class="wipe-area" href={href} data-reveal="fade" data-reveal-group>
   <div class="image" style={`background: ${color}`} data-reveal>
-    <Image
-      src={image}
-      alt=""
-      widths={[200, 400, 640, 960]}
-      sizes="(min-width: 768px) 200px, 70vw"
-      quality={90}
-      loading="eager"
-    />
+    <AppPreview {...preview} />
   </div>
   <div class="content">
     <h3 class="wipe text-chapter" data-reveal>
@@ -64,12 +57,10 @@ const { href, color, image, client, project, text } = Astro.props;
   }
 
   .image {
-    padding: 16%;
-    border-radius: var(--radius);
-  }
-
-  .image :global(img) {
-    transition: transform var(--slow) var(--ease);
+    --tile-radius: var(--radius);
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: var(--tile-radius);
   }
 
   /* The negative margin lines the headline up with the text, despite the padding of the hover effect */
@@ -98,11 +89,6 @@ const { href, color, image, client, project, text } = Astro.props;
       column-gap: var(--space-64);
     }
 
-    .image {
-      /* Percentages refer to the 280px column */
-      aspect-ratio: 1;
-    }
-
     .content {
       max-width: 560px;
       padding-top: var(--space-16);
@@ -127,11 +113,6 @@ const { href, color, image, client, project, text } = Astro.props;
       transition:
         opacity var(--hover) var(--ease),
         transform var(--hover) var(--ease);
-    }
-
-    /* Zooms only the picture, the colored tile keeps its size */
-    a:hover .image :global(img) {
-      transform: scale(1.06);
     }
 
     a:hover .arrow,
