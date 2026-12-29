@@ -102,7 +102,7 @@
       --size: 88px;
       opacity: 0;
       scale: 0.2;
-      animation: orbit 5s infinite paused;
+      animation: orbit 3.14s infinite paused;
       transition:
         opacity var(--hover) var(--ease),
         scale var(--hover) var(--ease);
@@ -140,27 +140,27 @@
 
   /* One round, starting at the top. The curves fit together, so the speed never jumps. */
   @keyframes orbit {
-    /* First 10% of the way: very slow */
+    /* First 5% of the way: very slow */
     0% {
       rotate: 0deg;
       animation-timing-function: linear;
     }
 
     /* Speeds up until 2/3 of the way */
-    40% {
-      rotate: 36deg;
-      animation-timing-function: cubic-bezier(0.333, 0.015, 0.667, 0.346);
+    31.8% {
+      rotate: 18deg;
+      animation-timing-function: cubic-bezier(0.333, 0.015, 0.667, 0.351);
     }
 
     /* Slows down smoothly */
-    50% {
+    49% {
       rotate: 240deg;
       animation-timing-function: cubic-bezier(0.2, 0.952, 0.5, 0.946);
     }
 
-    /* Last 10% of the way: very slow */
-    60% {
-      rotate: 324deg;
+    /* Last 5% of the way: very slow */
+    68.2% {
+      rotate: 342deg;
       animation-timing-function: linear;
     }
 
