@@ -270,7 +270,8 @@ img {
 
 /* Hover effect: a colored area slides in from the left behind the text.
    Set the colors with --wipe-from, --wipe-to and --wipe-text.
-   Inside of .wipe-area the effect starts when hovering the whole area. */
+   Inside of .wipe-area the effect starts when hovering the whole area, and a click
+   shrinks the whole area instead of only the text. */
 
 .wipe {
   position: relative;
@@ -294,6 +295,10 @@ img {
     transform var(--hover) var(--ease);
 }
 
+.wipe-area {
+  transition: transform var(--fast) var(--ease);
+}
+
 @media (min-width: 768px) {
   .wipe:hover,
   .wipe-area:hover .wipe {
@@ -306,8 +311,8 @@ img {
     transform: none;
   }
 
-  .wipe:active,
-  .wipe-area:active .wipe {
+  .wipe:not(.wipe-area *):active,
+  .wipe-area:active {
     transform: scale(0.98);
   }
 }
