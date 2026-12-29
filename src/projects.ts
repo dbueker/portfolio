@@ -4,7 +4,7 @@ import dbScooter from './assets/teaser/db-scooter.png';
 import hekHome from './assets/cases/hek-home.png';
 import hekMessenger from './assets/teaser/hek-messenger.png';
 import osramApp from './assets/teaser/osram-app.png';
-import osramGauge from './assets/teaser/osram-gauge.png';
+import osramRing from './assets/teaser/osram-ring.png';
 import osramDevices1 from './assets/teaser/osram-devices-1.png';
 import osramDevices2 from './assets/teaser/osram-devices-2.png';
 import osramDevices3 from './assets/teaser/osram-devices-3.png';
@@ -42,11 +42,11 @@ export const projects = {
     href: '/lightelligence',
     color: '#ff6600',
     preview: {
-      screen: { image: osramApp, width: 126, left: -69, top: 20, radius: 3.5 },
+      screen: { image: osramApp, width: 124, left: -42, top: 18, radius: 3.5 },
       elements: [
-        { image: osramGauge, width: 46, left: 66, top: 8, flat: true },
-        { image: osramDevices1, width: 54, left: 48, top: 65, radius: 1.8 },
-        { image: osramDevices2, width: 54, left: 53, top: 76, radius: 1.8 },
+        { image: osramRing, width: 60, left: 56, top: 25, flat: true },
+        { image: osramDevices1, width: 54, left: 46, top: 65, radius: 1.8 },
+        { image: osramDevices2, width: 54, left: 52, top: 76, radius: 1.8 },
         { image: osramDevices3, width: 54, left: 58, top: 87, radius: 1.8 },
       ],
     },
