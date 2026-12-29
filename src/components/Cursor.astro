@@ -1,11 +1,15 @@
 ---
-/* Custom mouse cursor: a small dot on the whole site. Over an element with data-scroll-to="id"
-   it grows into a circle with the word SCROLL, and a click scrolls to that id.
+/* Custom mouse cursor: a small dot on the whole site, larger over links and buttons.
+   Over an element with data-scroll-to="id" it grows into a circle with the word SCROLL and a blue dot
+   orbiting around it. A click scrolls to that id.
    Only on desktop screens with a mouse. */
 ---
 
-<div class="cursor text-body-tiny" aria-hidden="true" data-cursor transition:persist>
-  <span>SCROLL</span>
+<div class="cursor" aria-hidden="true" data-cursor transition:persist>
+  <div class="circle text-body-tiny">
+    <span>SCROLL</span>
+  </div>
+  <div class="orbit"></div>
 </div>
 
 <script>
@@ -18,7 +22,8 @@
 
   document.addEventListener('pointermove', (event) => {
     const cursor = getCursor();
-    cursor.style.translate = `${event.clientX}px ${event.clientY}px`;
+    cursor.style.setProperty('--x', `${event.clientX}px`);
+    cursor.style.setProperty('--y', `${event.clientY}px`);
     cursor.dataset.visible = '';
   });
 
@@ -46,25 +51,39 @@
       cursor: none !important;
     }
 
-    /* The blend mode inverts what is behind the cursor: black on the light background,
-       light on black. The black text lets the background through. */
+    /* Has no box of its own, because the blend mode of the circle would not work inside of one */
     .cursor {
-      --size: 8px;
-      display: grid;
-      place-items: center;
+      display: contents;
+      visibility: hidden;
+    }
+
+    .cursor[data-visible] {
+      visibility: visible;
+    }
+
+    .circle,
+    .orbit {
       position: fixed;
       top: calc(var(--size) / -2);
       left: calc(var(--size) / -2);
       z-index: 100;
       width: var(--size);
       height: var(--size);
+      translate: var(--x) var(--y);
+      pointer-events: none;
+    }
+
+    /* The blend mode inverts what is behind the cursor: black on the light background,
+       light on black. The black text lets the background through. */
+    .circle {
+      --size: 8px;
+      display: grid;
+      place-items: center;
       overflow: hidden;
       border-radius: var(--radius-round);
       background: var(--light);
       color: var(--dark);
       mix-blend-mode: difference;
-      pointer-events: none;
-      visibility: hidden;
       transition:
         width var(--hover) var(--ease),
         height var(--hover) var(--ease),
@@ -72,21 +91,87 @@
         left var(--hover) var(--ease);
     }
 
-    .cursor[data-visible] {
-      visibility: visible;
-    }
-
     span {
       opacity: 0;
       transition: opacity var(--fast) var(--ease);
     }
 
-    :global(html:has([data-scroll-to]:hover)) .cursor {
+    /* Invisible square around the circle. It turns and carries the blue dot at the middle of its top edge.
+       With 88px the center of the dot sits exactly on the edge of the 80px circle. */
+    .orbit {
+      --size: 88px;
+      opacity: 0;
+      scale: 0.2;
+      animation: orbit 3.14s infinite paused;
+      transition:
+        opacity var(--hover) var(--ease),
+        scale var(--hover) var(--ease);
+    }
+
+    .orbit::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: calc(50% - 4px);
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-round);
+      background: var(--blue);
+    }
+
+    :global(html:has(:is(a, button):hover)) .circle {
+      --size: 32px;
+    }
+
+    :global(html:has([data-scroll-to]:hover)) .circle {
       --size: 80px;
     }
 
     :global(html:has([data-scroll-to]:hover)) span {
       opacity: 1;
+    }
+
+    :global(html:has([data-scroll-to]:hover)) .orbit {
+      opacity: 1;
+      scale: 1;
+      animation-play-state: running;
+    }
+  }
+
+  /* One round, starting at the top. The curves fit together, so the speed never jumps. */
+  @keyframes orbit {
+    /* First 5% of the way: very slow */
+    0% {
+      rotate: 0deg;
+      animation-timing-function: linear;
+    }
+
+    /* Speeds up until 2/3 of the way */
+    31.8% {
+      rotate: 18deg;
+      animation-timing-function: cubic-bezier(0.333, 0.015, 0.667, 0.351);
+    }
+
+    /* Slows down smoothly */
+    49% {
+      rotate: 240deg;
+      animation-timing-function: cubic-bezier(0.2, 0.952, 0.5, 0.946);
+    }
+
+    /* Last 5% of the way: very slow */
+    68.2% {
+      rotate: 342deg;
+      animation-timing-function: linear;
+    }
+
+    100% {
+      rotate: 360deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orbit {
+      animation: none;
     }
   }
 </style>
