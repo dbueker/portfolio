@@ -96,12 +96,13 @@
       transition: opacity var(--fast) var(--ease);
     }
 
-    /* Invisible square around the circle. It turns and carries the blue dot at the middle of its top edge. */
+    /* Invisible square around the circle. It turns and carries the blue dot at the middle of its top edge.
+       With 88px the center of the dot sits exactly on the edge of the 80px circle. */
     .orbit {
-      --size: 108px;
+      --size: 88px;
       opacity: 0;
       scale: 0.2;
-      animation: orbit 2.6s infinite paused;
+      animation: orbit 5s infinite paused;
       transition:
         opacity var(--hover) var(--ease),
         scale var(--hover) var(--ease);
@@ -146,19 +147,19 @@
     }
 
     /* Speeds up until 2/3 of the way */
-    30.8% {
+    40% {
       rotate: 36deg;
-      animation-timing-function: cubic-bezier(0.333, 0.044, 0.667, 0.373);
+      animation-timing-function: cubic-bezier(0.333, 0.015, 0.667, 0.346);
     }
 
     /* Slows down smoothly */
-    53.8% {
+    50% {
       rotate: 240deg;
-      animation-timing-function: cubic-bezier(0.333, 1.02, 0.667, 0.93);
+      animation-timing-function: cubic-bezier(0.2, 0.952, 0.5, 0.946);
     }
 
     /* Last 10% of the way: very slow */
-    69.2% {
+    60% {
       rotate: 324deg;
       animation-timing-function: linear;
     }
