@@ -96,10 +96,11 @@
       transition: opacity var(--fast) var(--ease);
     }
 
-    /* Invisible square around the circle. It turns and carries the blue dot at the middle of its top edge.
-       With 88px the center of the dot sits exactly on the edge of the 80px circle. */
+    /* Invisible square around the circle. It turns and carries the dot at the middle of its top edge.
+       The dot inverts what is behind it, like the circle. */
     .orbit {
-      --size: 88px;
+      --size: 108px;
+      mix-blend-mode: difference;
       opacity: 0;
       scale: 0.2;
       animation: orbit 3.14s infinite paused;
@@ -116,7 +117,8 @@
       width: 8px;
       height: 8px;
       border-radius: var(--radius-round);
-      background: var(--blue);
+      /* Inverted on the light background, this yellow turns into the blue of the website */
+      background: #e3f000;
     }
 
     :global(html:has(:is(a, button):hover)) .circle {
