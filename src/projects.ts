@@ -9,9 +9,10 @@ import osramDevices2 from './assets/teaser/osram-devices-2.png';
 import osramDevices3 from './assets/teaser/osram-devices-3.png';
 
 // Used by the teasers on the home page, and by the header and the "Next project" teaser of the case studies
+// The slash at the end of the addresses matters: without it, Netlify redirects every click first.
 export const projects = {
   streckenagent: {
-    href: '/streckenagent',
+    href: '/streckenagent/',
     color: '#061350',
     preview: {
       screen: { image: dbScooters, width: 70, left: 11, top: 14, radius: 9 },
@@ -25,7 +26,7 @@ export const projects = {
     text: 'Designed the shared transport experience for Germany’s second most used mobility app.',
   },
   hek: {
-    href: '/hek-service-app',
+    href: '/hek-service-app/',
     color: '#51bcff',
     // The two blues of the gradients behind the screens, see gradients.ts
     gradient: { light: '#d3eeff', strong: '#a9dcff' },
@@ -38,7 +39,7 @@ export const projects = {
     text: 'Co-led the design refresh of structure and UI. Created clarity in a highly regulated environment.',
   },
   lightelligence: {
-    href: '/lightelligence',
+    href: '/lightelligence/',
     color: '#ff6600',
     preview: {
       screen: { image: osramApp, width: 124, left: -42, top: 18, radius: 3.5 },
