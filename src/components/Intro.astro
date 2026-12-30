@@ -5,7 +5,15 @@ import portrait from '../assets/PortraitDaniel.jpg';
 
 <div class="hero" data-scroll-to="expertise">
   <div class="content container" data-reveal-group>
-    <Image class="portrait" src={portrait} alt="Portrait of Daniel Büker" quality={90} loading="eager" data-reveal />
+    <Image
+      class="portrait"
+      src={portrait}
+      alt="Portrait of Daniel Büker"
+      quality={90}
+      loading="eager"
+      fetchpriority="high"
+      data-reveal
+    />
     <div class="text">
       <h1 class="text-headline" data-reveal>
         Hi, I am Daniel. Let’s turn your vision into a lovable, impactful product.
