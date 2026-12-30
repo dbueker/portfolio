@@ -1,82 +1,17 @@
 ---
-/* A line between the short version and the chapters that makes people read on. Its text is colored by
-   a gradient in the three colors of the expertise animations, which slowly flows. */
+/* A line between the short version and the chapters that makes people read on */
+import GradientText from './GradientText.astro';
 ---
 
 <p class="container text-headline" data-reveal>
   {/* An element of its own, because data-reveal already animates the paragraph */}
-  <span>
+  <GradientText>
     <slot />
-  </span>
+  </GradientText>
 </p>
 
 <style>
-  /* The height of the orange, the mint mirrors it. Registered as a percentage, otherwise the browser
-     could not animate it. */
-  @property --height {
-    syntax: '<percentage>';
-    inherits: false;
-    initial-value: 50%;
-  }
-
   p {
     text-wrap: balance;
-  }
-
-  /* Only on screens: printers leave out backgrounds, and the text would be invisible */
-  @media screen {
-    /* Blue connects the other two colors, so that the text always stays readable. The orange is a bit
-       darker than --orange and the mint half transparent for the same reason. */
-    span {
-      display: block;
-      width: fit-content;
-      /* Room for letters that reach below the line */
-      padding-bottom: 0.1em;
-      background-color: var(--blue);
-      background-image:
-        radial-gradient(36% 95% at 50% var(--height), rgb(254 100 23 / 85%) 10%, transparent),
-        radial-gradient(
-          36% 95% at 50% calc(100% - var(--height)),
-          color-mix(in srgb, var(--mint) 50%, transparent) 10%,
-          transparent
-        );
-      /* Wider than the text and repeated, so that one color follows the other */
-      background-size: 150% 100%;
-      background-position:
-        300% 0,
-        450% 0;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation:
-        flow 12s linear infinite,
-        sway 5s ease-in-out infinite alternate;
-    }
-  }
-
-  /* Moves both colors to the right by exactly one repetition, so that the loop has no visible jump */
-  @keyframes flow {
-    to {
-      background-position:
-        0% 0,
-        150% 0;
-    }
-  }
-
-  @keyframes sway {
-    from {
-      --height: 15%;
-    }
-
-    to {
-      --height: 85%;
-    }
-  }
-
-  /* "Reduce motion" is set in the operating system: the gradient stands still */
-  @media (prefers-reduced-motion: reduce) {
-    span {
-      animation: none;
-    }
   }
 </style>

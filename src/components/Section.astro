@@ -1,21 +1,25 @@
 ---
 /* A section of a page: headline, optional text and, further down, the content.
    Everything inside of slot="below" gets the full width. */
+import GradientText from './GradientText.astro';
+
 interface Props {
   headline: string;
+  /** Colors the headline with the flowing gradient */
+  gradient?: boolean;
   /** Small blue number behind the headline */
   count?: number;
   /** Target for links, e.g. from the menu */
   id?: string;
 }
 
-const { headline, count, id } = Astro.props;
+const { headline, gradient, count, id } = Astro.props;
 ---
 
 <section class="container" id={id}>
   <div class="text" data-reveal-group>
     <h2 class="text-headline" data-reveal>
-      {headline}
+      {gradient ? <GradientText>{headline}</GradientText> : headline}
       {count && <span> ({count})</span>}
     </h2>
     {Astro.slots.has('default') && (
