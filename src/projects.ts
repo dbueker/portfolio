@@ -16,7 +16,7 @@ export const projects = {
     preview: {
       screen: { image: dbScooters, width: 70, left: 11, top: 14, radius: 9 },
       elements: [
-        { image: dbStation, width: 84, left: 32, top: 50 },
+        { image: dbStation, width: 84, left: 32, top: 50, radius: 1.8, cardInset: { left: 4.3, right: 2.2 } },
         { image: dbScooter, width: 79, left: 26, top: 81, radius: 1.8 },
       ],
     },
