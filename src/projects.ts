@@ -43,9 +43,9 @@ export const projects = {
     preview: {
       screen: { image: osramApp, width: 124, left: -42, top: 18, radius: 3.5 },
       elements: [
-        { image: osramDevices1, width: 54, left: 46, top: 65, radius: 1.8 },
-        { image: osramDevices2, width: 54, left: 52, top: 76, radius: 1.8 },
-        { image: osramDevices3, width: 54, left: 58, top: 87, radius: 1.8 },
+        { image: osramDevices1, width: 54, left: 46, top: 46, radius: 1.8 },
+        { image: osramDevices2, width: 54, left: 52, top: 57, radius: 1.8 },
+        { image: osramDevices3, width: 54, left: 58, top: 68, radius: 1.8 },
       ],
     },
     client: 'OSRAM',
