@@ -17,6 +17,8 @@
 ---
 
 <script>
+  import { firstImagesReady } from '../scripts/firstImages';
+
   const observer = new IntersectionObserver(
     (entries) => {
       let position = 0;
@@ -46,9 +48,14 @@
       (element) => !element.parentElement!.closest('[data-reveal-group]'),
     );
 
-  // The first page. Do not wait for "astro:page-load" here: it only comes when all images have loaded,
-  // and until then the page would stay empty.
-  getTargets().forEach((target) => observer.observe(target));
+  // The first page. Do not wait for "astro:page-load" here: it only comes when all images have loaded, also
+  // those further down, and until then the page would stay empty.
+  firstImagesReady(document).then(() => {
+    getTargets()
+      // Someone may have opened another page meanwhile
+      .filter((target) => !target.classList.contains('comes-with-page'))
+      .forEach((target) => observer.observe(target));
+  });
 
   // Runs after every page change, before the new page is visible
   document.addEventListener('astro:after-swap', () => {

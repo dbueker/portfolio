@@ -46,6 +46,8 @@ const { title, description } = Astro.props;
 </html>
 
 <script>
+  import { firstImagesReady } from '../scripts/firstImages';
+
   // Scrolling past the edge shows the background of <html>: light at the top, dark below the footer.
   const root = document.documentElement;
   const updateEdgeColor = () => {
@@ -55,8 +57,8 @@ const { title, description } = Astro.props;
   document.addEventListener('scroll', updateEdgeColor, { passive: true });
   document.addEventListener('astro:page-load', updateEdgeColor);
 
-  // Page transition: the old page stays until the new one has loaded. Then it fades out, and the new page
-  // moves up a little and fades in as a whole.
+  // Page transition: the old page stays until the new one and its first images have loaded. Then it fades
+  // out, and the new page moves up a little and fades in as a whole.
   // The menu stays where it is. The classes are styled below, they disappear with the next page change.
   document.addEventListener('astro:before-preparation', (event) => {
     const loadNewPage = event.loader;
@@ -64,8 +66,11 @@ const { title, description } = Astro.props;
       // Visible again after a click on another link while the page was already fading out
       root.classList.remove('page-leaves');
       await loadNewPage();
-      // Another link was clicked meanwhile, or the browser opens the page itself
-      if (event.signal.aborted || event.defaultPrevented) return;
+      // The browser opens the page itself
+      if (event.defaultPrevented) return;
+      await firstImagesReady(event.newDocument);
+      // Another link was clicked meanwhile
+      if (event.signal.aborted) return;
 
       root.classList.remove('page-enters');
       root.classList.add('page-leaves');
