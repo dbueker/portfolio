@@ -1,6 +1,9 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
+import fontRegular from '../assets/fonts/Instrument_Sans/InstrumentSans-Regular.woff2?url';
+import fontMedium from '../assets/fonts/Instrument_Sans/InstrumentSans-Medium.woff2?url';
+import fontSemiBold from '../assets/fonts/Instrument_Sans/InstrumentSans-SemiBold.woff2?url';
 import Menu from '../components/Menu.astro';
 import Footer from '../components/Footer.astro';
 import Cursor from '../components/Cursor.astro';
@@ -23,6 +26,10 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} – Daniel Büker</title>
     <meta name="description" content={description} />
+    <!-- Load the fonts right away, so that the text does not change its look while it appears -->
+    {[fontRegular, fontMedium, fontSemiBold].map((font) => (
+      <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    ))}
     <ClientRouter />
   </head>
   <body>
@@ -48,15 +55,22 @@ const { title, description } = Astro.props;
   document.addEventListener('scroll', updateEdgeColor, { passive: true });
   document.addEventListener('astro:page-load', updateEdgeColor);
 
-  // Page transition: the old page fades out, then the new page moves up a little and fades in as a whole.
+  // Page transition: the old page stays until the new one has loaded. Then it fades out, and the new page
+  // moves up a little and fades in as a whole.
   // The menu stays where it is. The classes are styled below, they disappear with the next page change.
   document.addEventListener('astro:before-preparation', (event) => {
     const loadNewPage = event.loader;
     event.loader = async () => {
+      // Visible again after a click on another link while the page was already fading out
+      root.classList.remove('page-leaves');
+      await loadNewPage();
+      // Another link was clicked meanwhile, or the browser opens the page itself
+      if (event.signal.aborted || event.defaultPrevented) return;
+
       root.classList.remove('page-enters');
       root.classList.add('page-leaves');
       const fadeOut = document.querySelector('main')!.getAnimations();
-      await Promise.all([loadNewPage(), ...fadeOut.map((animation) => animation.finished)]);
+      await Promise.allSettled(fadeOut.map((animation) => animation.finished));
     };
   });
 
