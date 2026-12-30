@@ -99,6 +99,13 @@ const sizes = ({ width }: Layer) => `(min-width: 768px) ${Math.round(width * 2.8
   }
 
   @media (min-width: 768px) and (hover: hover) {
+    /* Without these two lines the pictures tremble while they grow and shrink: browsers move them
+       to whole pixels, Chrome at the start and at the end, Firefox at every step */
+    .preview :global(img) {
+      will-change: transform;
+      rotate: 0.02deg;
+    }
+
     :global(a:hover) .preview :global(.screen) {
       scale: 1.025;
     }
