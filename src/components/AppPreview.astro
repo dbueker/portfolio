@@ -11,6 +11,9 @@ interface Layer {
   left: number;
   top: number;
   radius?: number;
+  /** Space left and right of the card inside of the picture, in percent of the picture, if
+      something sticks out of the card. Only the card has a shadow. */
+  cardInset?: { left: number; right: number };
 }
 
 export interface Props {
@@ -20,8 +23,8 @@ export interface Props {
 
 const { screen, elements = [] } = Astro.props;
 
-const place = ({ width, left, top, radius = 0 }: Layer) =>
-  `--width: ${width}; --left: ${left}; --top: ${top}; --radius: ${radius}`;
+const place = ({ width, left, top, radius = 0, cardInset = { left: 0, right: 0 } }: Layer) =>
+  `--width: ${width}; --left: ${left}; --top: ${top}; --radius: ${radius}; --inset-left: ${cardInset.left}%; --inset-right: ${cardInset.right}%`;
 
 // On phones only the page padding is next to the tile, so the elements move to the left
 const shift = Math.max(0, ...elements.map(({ left, width }) => left + width - 103));
@@ -33,7 +36,7 @@ const sizes = ({ width }: Layer) => `(min-width: 768px) ${Math.round(width * 2.8
 <div class="preview" style={`--shift: ${shift}`}>
   <div class="frame">
     <Image
-      class="screen"
+      class="layer screen"
       src={screen.image}
       alt=""
       widths={[300, 450, 600, 900]}
@@ -44,16 +47,16 @@ const sizes = ({ width }: Layer) => `(min-width: 768px) ${Math.round(width * 2.8
     />
   </div>
   {elements.map((element) => (
-    <Image
-      class="element"
-      src={element.image}
-      alt=""
-      widths={[150, 300, 450, 600]}
-      sizes={sizes(element)}
-      style={place(element)}
-      quality={90}
-      loading="eager"
-    />
+    <div class="layer element" style={place(element)}>
+      <Image
+        src={element.image}
+        alt=""
+        widths={[150, 300, 450, 600]}
+        sizes={sizes(element)}
+        quality={90}
+        loading="eager"
+      />
+    </div>
   ))}
 </div>
 
@@ -71,11 +74,12 @@ const sizes = ({ width }: Layer) => `(min-width: 768px) ${Math.round(width * 2.8
     border-radius: var(--tile-radius);
   }
 
-  /* 1cqw is 1% of the tile */
-  .preview :global(img) {
+  /* 1cqw is 1% of the tile. Whole pixels, because Firefox rounds the position of everything
+     that stands still: without it the pictures jump when the hover starts and ends. */
+  .preview :global(.layer) {
     position: absolute;
-    top: calc(var(--top) * 1cqw);
-    left: calc(var(--left) * 1cqw);
+    top: round(var(--top) * 1cqw, 1px);
+    left: round(var(--left) * 1cqw, 1px);
     width: calc(var(--width) * 1cqw);
     border-radius: calc(var(--radius) * 1cqw);
     /* The centre of the tile, so that the elements stay together as a group */
@@ -87,21 +91,34 @@ const sizes = ({ width }: Layer) => `(min-width: 768px) ${Math.round(width * 2.8
     box-shadow: 0 10px 30px rgb(0 0 0 / 0.28);
   }
 
-  /* Follows the outline of the picture, some elements are not rectangular */
-  .preview :global(.element) {
-    filter: drop-shadow(0 10px 16px rgb(0 0 0 / 0.22)) drop-shadow(0 1px 3px rgb(0 0 0 / 0.14));
+  /* A box-shadow and no drop-shadow filter, which Firefox rounds to whole pixels */
+  .element::before {
+    content: '';
+    position: absolute;
+    inset: 0 var(--inset-right) 0 var(--inset-left);
+    border-radius: inherit;
+    box-shadow:
+      0 10px 32px rgb(0 0 0 / 0.22),
+      0 1px 6px rgb(0 0 0 / 0.14);
+  }
+
+  .element :global(img) {
+    position: relative;
+    display: block;
+    width: 100%;
+    border-radius: inherit;
   }
 
   @media (max-width: 767.98px) {
-    .preview :global(.element) {
-      left: calc((var(--left) - var(--shift)) * 1cqw);
+    .preview .element {
+      left: round((var(--left) - var(--shift)) * 1cqw, 1px);
     }
   }
 
   @media (min-width: 768px) and (hover: hover) {
-    /* Without these two lines the pictures tremble while they grow and shrink: browsers move them
-       to whole pixels, Chrome at the start and at the end, Firefox at every step */
-    .preview :global(img) {
+    /* Also against jumps on hover: a layer of its own for Chrome, the tiny rotation keeps
+       Firefox from rounding while the pictures move */
+    .preview :global(.layer) {
       will-change: transform;
       rotate: 0.02deg;
     }
@@ -110,7 +127,7 @@ const sizes = ({ width }: Layer) => `(min-width: 768px) ${Math.round(width * 2.8
       scale: 1.025;
     }
 
-    :global(a:hover) .preview :global(.element) {
+    :global(a:hover) .element {
       scale: 0.975;
     }
   }
