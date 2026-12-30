@@ -94,8 +94,9 @@ const { href, color, preview, client, project, text } = Astro.props;
       padding-top: var(--space-16);
     }
 
+    /* Not inherit: the color would follow the one of the headline with a delay */
     a:hover span {
-      color: inherit;
+      color: var(--wipe-text);
     }
   }
 
