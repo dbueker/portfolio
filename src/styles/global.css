@@ -63,10 +63,11 @@
   --fast: 0.15s;
   --hover: 0.25s;
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
-  /* Opening and closing of the mobile menu, scrolling after a click in the menu, zoom of the
-     project teasers */
+  /* Opening and closing of the mobile menu, scrolling after a click in the menu */
   --open-duration: 0.7s;
   --open-curve: cubic-bezier(0.6, 0, 0.1, 1);
+  /* Pictures in the project teasers on hover, same curve but faster */
+  --zoom: 0.5s var(--open-curve);
   /* While it opens, the items inside rise one after the other */
   --rise: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   /* Elements that appear while scrolling, see Reveal.astro */
