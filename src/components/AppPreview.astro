@@ -43,19 +43,11 @@ const sizes = ({ width }: Layer) => `(min-width: 768px) ${Math.round(width * 2.8
       sizes={sizes(screen)}
       style={place(screen)}
       quality={90}
-      loading="eager"
     />
   </div>
   {elements.map((element) => (
     <div class="layer element" style={place(element)}>
-      <Image
-        src={element.image}
-        alt=""
-        widths={[150, 300, 450, 600]}
-        sizes={sizes(element)}
-        quality={90}
-        loading="eager"
-      />
+      <Image src={element.image} alt="" widths={[150, 300, 450, 600]} sizes={sizes(element)} quality={90} />
     </div>
   ))}
 </div>

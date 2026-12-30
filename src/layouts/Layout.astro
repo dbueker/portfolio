@@ -30,6 +30,8 @@ const { title, description } = Astro.props;
     {[fontRegular, fontMedium, fontSemiBold].map((font) => (
       <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
     ))}
+    <!-- Before the router, so that the page does not have to wait for it -->
+    <Reveal />
     <ClientRouter />
   </head>
   <body>
@@ -41,13 +43,10 @@ const { title, description } = Astro.props;
       <Footer />
     </div>
     <Cursor />
-    <Reveal />
   </body>
 </html>
 
 <script>
-  import { firstImagesReady } from '../scripts/firstImages';
-
   // Scrolling past the edge shows the background of <html>: light at the top, dark below the footer.
   const root = document.documentElement;
   const updateEdgeColor = () => {
@@ -56,30 +55,6 @@ const { title, description } = Astro.props;
   };
   document.addEventListener('scroll', updateEdgeColor, { passive: true });
   document.addEventListener('astro:page-load', updateEdgeColor);
-
-  // Page transition: the old page stays until the new one and its first images have loaded. Then it fades
-  // out, and the new page moves up a little and fades in as a whole.
-  // The menu stays where it is. The classes are styled below, they disappear with the next page change.
-  document.addEventListener('astro:before-preparation', (event) => {
-    const loadNewPage = event.loader;
-    event.loader = async () => {
-      // Visible again after a click on another link while the page was already fading out
-      root.classList.remove('page-leaves');
-      await loadNewPage();
-      // The browser opens the page itself
-      if (event.defaultPrevented) return;
-      await firstImagesReady(event.newDocument);
-      // Another link was clicked meanwhile
-      if (event.signal.aborted) return;
-
-      root.classList.remove('page-enters');
-      root.classList.add('page-leaves');
-      const fadeOut = document.querySelector('main')!.getAnimations();
-      await Promise.allSettled(fadeOut.map((animation) => animation.finished));
-    };
-  });
-
-  document.addEventListener('astro:after-swap', () => root.classList.add('page-enters'));
 </script>
 
 <style>
@@ -94,23 +69,5 @@ const { title, description } = Astro.props;
     grid-template-columns: minmax(0, 1fr);
     row-gap: var(--section-gap);
     padding-bottom: var(--section-gap);
-  }
-
-  /* Page transition, see the script above */
-  :global(.page-leaves :is(main, footer)) {
-    opacity: 0;
-    transition: opacity 0.3s var(--ease);
-  }
-
-  /* Moves like the elements that appear while scrolling, see Reveal.astro */
-  :global(.page-enters :is(main, footer)) {
-    overflow-anchor: none;
-    animation: reveal var(--reveal) backwards;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    :global(.page-enters :is(main, footer)) {
-      animation-name: reveal-fade;
-    }
   }
 </style>
