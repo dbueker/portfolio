@@ -72,6 +72,8 @@
   --rise: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   /* Elements that appear while scrolling, see Reveal.astro */
   --reveal: 1s cubic-bezier(0.25, 0.7, 0.25, 1);
+  /* A whole page that appears, same curve but faster */
+  --page-reveal: 0.6s cubic-bezier(0.25, 0.7, 0.25, 1);
   /* How far elements move up while they fade in: when scrolling and in the mobile menu */
   --rise-distance: 24px;
 }
