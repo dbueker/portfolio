@@ -1,0 +1,132 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import ContractArtwork from '../components/ContractArtwork.astro';
+import CaseHook from '../components/CaseHook.astro';
+import TextRow from '../components/TextRow.astro';
+import Section from '../components/Section.astro';
+import CaseSystemMap from '../components/CaseSystemMap.astro';
+import CaseTable from '../components/CaseTable.astro';
+import NextProject from '../components/NextProject.astro';
+import { projects } from '../projects';
+---
+
+<Layout title="Aviation MRO" description={projects.mro.text}>
+  <Header subtitle="Aviation MRO" badge={projects.mro.badge} title="Turning complex contracts into reliable data">
+    <ContractArtwork color="var(--tile)" />
+  </Header>
+
+  <Section headline="In short">
+    <div slot="below">
+      <TextRow headline="Context">
+        A large aviation MRO company (maintenance, repair and overhaul) works with complex customer contracts. Some of
+        them are several hundred pages long, and special agreements come on top. Work for this client is confidential,
+        so everything on this page is anonymized.
+      </TextRow>
+      <TextRow headline="Problem">
+        Mechanics and connected systems need reliable access to what was agreed with the customer at any time, but this
+        knowledge sits in long contracts, scattered documents and the heads of the contract managers.
+      </TextRow>
+      <TextRow headline="Direction">
+        First, define the flow of data from the contract to the workshop and connected systems. Then build an interface
+        that enables contract managers to digitize their contract data.
+      </TextRow>
+      <TextRow headline="My role">
+        I design the process and the user interface for digitizing contracts and work closely with the contract managers
+        who use it. The project involves a lot of stakeholder management because we work across departments. Getting
+        everyone on board is essential for a smooth process.
+      </TextRow>
+      <TextRow headline="Goal">
+        <strong>Digitize and distribute contract data across systems and make it readable.</strong>
+        This should enable the client to automate follow-up processes and free contract managers from having to clarify
+        things in person.
+      </TextRow>
+    </div>
+  </Section>
+
+  <CaseHook>
+    Keep reading if you want to know how rapid AI prototyping saved us from many change requests after launch.
+  </CaseHook>
+
+  <Section headline="Systems as stakeholders">
+    <p>
+      Our app builds a large database of contract data. I realized that the systems consuming our data are the most
+      important stakeholders, next to the users who enter it. So I focused on process design and created a map of the
+      systems that receive and benefit from our data or deliver data to us, and visualized how the data flows between
+      them.
+    </p>
+    <p>
+      This proved extremely useful for understanding the scope of our project, and for convincing stakeholders when we
+      discussed and adjusted to a new automated process.
+    </p>
+    <CaseSystemMap
+      slot="below"
+      color={projects.mro.color}
+      app="Our application"
+      sources={{
+        headline: 'Deliver data',
+        systems: [
+          { name: 'System A', responsible: ['Stakeholder 1'] },
+          { name: 'System B', responsible: ['Stakeholder 2'] },
+          { name: 'System C', responsible: ['Stakeholder 3', 'Stakeholder 4'] },
+        ],
+      }}
+      consumers={{
+        headline: 'Use our data',
+        systems: [
+          { name: 'System D', responsible: ['Stakeholder 5'] },
+          { name: 'System E', responsible: ['Stakeholder 6', 'Stakeholder 7'] },
+          { name: 'System F', responsible: ['Stakeholder 8', 'Stakeholder 9'] },
+          { name: 'System G', responsible: ['Stakeholder 10'] },
+        ],
+      }}
+    />
+  </Section>
+
+  <Section headline="Positive feedback was not enough">
+    <p>
+      The launch of our MVP was followed by a large number of change requests, although users had understood our
+      elaborate Figma prototypes well and rated them very positively. Once contract managers had to enter their real
+      contract data, many essential features turned out to be missing.
+    </p>
+    <p>
+      We could not review the full volume of contract data for the MVP, so we relied on the feedback. But our prototypes
+      never asked anyone to enter data, let alone with the pressure to get it complete and right.
+    </p>
+    <p>
+      When we extended the app, we introduced AI prototypes and asked users to try entering their data as they would in
+      the live version. The prototypes let users enter data and store it for a short time, so tests are much closer to
+      their real work.
+    </p>
+    <CaseTable
+      slot="below"
+      columns={['Figma prototypes', 'AI prototypes']}
+      rows={[
+        ['Users try the design without entering data.', 'Users enter data, which is stored for a short time.'],
+        [
+          'We learn if the design is understood and liked.',
+          'Users test the prototypes for completeness and reveal gaps when they realize they can’t enter a complicated clause.',
+        ],
+        ['Many change requests after the launch of the MVP.', 'Significantly fewer change requests after releases.'],
+      ]}
+    />
+  </Section>
+
+  <Section headline="Reflection" gradient>
+    <p>
+      Changing our research process and giving our prototypes a new focus was important. It showed me how much it
+      matters to define the exact purpose of a prototype or an interview, so that false positives don’t make it into
+      development.
+    </p>
+    <p>
+      But mistakes happen, and a team has to be able to deal with setbacks like this. Ours proved that it can adapt: we
+      responded by changing our research methods.
+    </p>
+    <p>
+      For me, extensive process design and visualization have also proven to be an effective way to convince
+      stakeholders.
+    </p>
+  </Section>
+
+  <NextProject {...projects.streckenagent} />
+</Layout>

@@ -1,0 +1,16 @@
+---
+/* Small label, e.g. "Anonymized" on a teaser and in the header of its case study */
+---
+
+<span class="text-body-small-medium">
+  <slot />
+</span>
+
+<style>
+  span {
+    padding: var(--space-4) var(--space-16);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--orange) 10%, transparent);
+    color: var(--badge-text, var(--orange));
+  }
+</style>

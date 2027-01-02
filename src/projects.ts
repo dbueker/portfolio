@@ -1,3 +1,6 @@
+import mroContract from './assets/teaser/mro-contract.svg';
+import mroSquare from './assets/teaser/mro-square.svg';
+import mroCircle from './assets/teaser/mro-circle.svg';
 import dbScooters from './assets/cases/db-scooters.png';
 import dbStation from './assets/teaser/db-station.png';
 import dbScooter from './assets/teaser/db-scooter.png';
@@ -11,6 +14,21 @@ import osramDevices3 from './assets/teaser/osram-devices-3.png';
 // Used by the teasers on the home page, and by the header and the "Next project" teaser of the case studies
 // The slash at the end of the addresses matters: without it, Netlify redirects every click first.
 export const projects = {
+  mro: {
+    href: '/aviation-mro/',
+    color: '#1f2225',
+    preview: {
+      screen: { image: mroContract, width: 100, left: 0, top: 0 },
+      elements: [
+        { image: mroSquare, width: 24, left: 81, top: 34.25, radius: 4.8 },
+        { image: mroCircle, width: 24, left: 81, top: 63.6, radius: 12 },
+      ],
+    },
+    client: 'Aviation MRO',
+    project: 'Contract Digitization',
+    text: 'Designing the process and interface that turn complex contracts into reliable data for maintenance.',
+    badge: 'Anonymized',
+  },
   streckenagent: {
     href: '/streckenagent/',
     color: '#061350',

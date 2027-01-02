@@ -1,0 +1,167 @@
+---
+/* Header image of the aviation case study, over the full browser width: marked clauses of a contract
+   become data cards, and two systems use these cards. Small screens show it from top to bottom. */
+interface Props {
+  color: string;
+}
+
+const { color } = Astro.props;
+
+const text = '#d3d6d9';
+const mint = 'var(--mint)';
+const orange = 'var(--orange)';
+const blue = 'var(--blue)';
+
+// Lines of the contract, as a share of its width. Lines with a color are the marked clauses.
+const lines: { width: number; color?: string }[] = [
+  { width: 0.5 },
+  { width: 0.95 },
+  { width: 0.85 },
+  { width: 0.9, color: mint },
+  { width: 1 },
+  { width: 0.6 },
+  { width: 0.95 },
+  { width: 0.72, color: orange },
+  { width: 1 },
+  { width: 0.85 },
+  { width: 0.95 },
+  { width: 0.82, color: blue },
+  { width: 0.6 },
+  { width: 1 },
+  { width: 0.9 },
+];
+const cards = [mint, orange, blue];
+// The systems with the cards that each of them uses
+const systems = [
+  { name: 'System A', uses: [mint, orange] },
+  { name: 'System B', uses: [orange, blue] },
+];
+---
+
+<div class="artwork" style={`background: ${color}`} data-reveal>
+  {/* Contract, cards and systems start at the same height, cards and systems also end at the same height.
+      The blue clause, its card and its line into System B share one height. */}
+  <svg
+    class="wide"
+    viewBox="0 0 1440 720"
+    role="img"
+    aria-label="Marked clauses of a contract become data cards, which are used by System A and System B"
+  >
+    <rect x="100" y="85" width="430" height="700" rx="32" fill="var(--white)"></rect>
+    {lines.map(({ width, color }, index) => (
+      <rect
+        x="145"
+        y={(color ? 111 : 122) + index * 40}
+        width={340 * width}
+        height={color ? 38 : 16}
+        rx={color ? 19 : 8}
+        fill={color ?? text}
+      />
+    ))}
+
+    {/* Clause to card, card to system */}
+    <g fill="none" stroke="var(--dark)" stroke-width="2.5">
+      <path d="M451 250H545C615 250 595 150 665 150M390 410H545C615 410 595 360 665 360M424 570H665"></path>
+      <path d="M905 150H1040M905 360C985 360 960 275 1040 275M905 360C985 360 960 445 1040 445M905 570H1040"></path>
+    </g>
+    <g fill="var(--dark)">
+      <circle cx="451" cy="250" r="8"></circle>
+      <circle cx="390" cy="410" r="8"></circle>
+      <circle cx="424" cy="570" r="8"></circle>
+    </g>
+
+    {cards.map((color, index) => (
+      <g transform={`translate(665 ${85 + index * 210})`}>
+        <rect width="240" height="130" rx="28" fill="var(--white)" />
+        <rect x="32" y="38" width="90" height="14" rx="7" fill={text} />
+        <rect x="32" y="68" width="176" height="24" rx="12" fill={color} />
+      </g>
+    ))}
+
+    {systems.map(({ name, uses }, index) => (
+      <g transform={`translate(1040 ${85 + index * 295})`}>
+        <rect width="300" height="255" rx="32" fill="var(--dark)" />
+        <text x="32" y="60" fill="var(--white)" font-size="24" font-weight="500">
+          {name}
+        </text>
+        {uses.map((color, position) => (
+          <g transform={`translate(32 ${93 + position * 70})`}>
+            <rect width="236" height="56" rx="18" fill="var(--white)" />
+            <rect x="22" y="23" width="50" height="10" rx="5" fill={text} />
+            <rect x="88" y="20" width="126" height="16" rx="8" fill={color} />
+          </g>
+        ))}
+      </g>
+    ))}
+  </svg>
+
+  <svg
+    class="tall"
+    viewBox="0 0 390 660"
+    role="img"
+    aria-label="Marked clauses of a contract become data cards, which are used by System A and System B"
+  >
+    <rect x="24" y="40" width="342" height="270" rx="24" fill="var(--white)"></rect>
+    {lines.slice(2, 13).map(({ width, color }, index) => (
+      <rect
+        x="54"
+        y={(color ? 61 : 66) + index * 21}
+        width={282 * width}
+        height={color ? 18 : 8}
+        rx={color ? 9 : 4}
+        fill={color ?? text}
+      />
+    ))}
+
+    {/* Contract to cards, cards to systems */}
+    <g fill="none" stroke="var(--dark)" stroke-width="2">
+      <path d="M75 310V360M195 310V360M315 310V360"></path>
+      <path d="M75 430V480M195 430C195 460 140 450 140 480M195 430C195 460 250 450 250 480M315 430V480"></path>
+    </g>
+
+    {cards.map((color, index) => (
+      <g transform={`translate(${24 + index * 120} 360)`}>
+        <rect width="102" height="70" rx="18" fill="var(--white)" />
+        <rect x="16" y="21" width="36" height="8" rx="4" fill={text} />
+        <rect x="16" y="37" width="70" height="14" rx="7" fill={color} />
+      </g>
+    ))}
+
+    {systems.map(({ name, uses }, index) => (
+      <g transform={`translate(${24 + index * 180} 480)`}>
+        <rect width="162" height="140" rx="20" fill="var(--dark)" />
+        <text x="18" y="33" fill="var(--white)" font-size="16" font-weight="500">
+          {name}
+        </text>
+        {uses.map((color, position) => (
+          <g transform={`translate(18 ${50 + position * 38})`}>
+            <rect width="126" height="30" rx="10" fill="var(--white)" />
+            <rect x="12" y="12" width="26" height="6" rx="3" fill={text} />
+            <rect x="48" y="10" width="66" height="10" rx="5" fill={color} />
+          </g>
+        ))}
+      </g>
+    ))}
+  </svg>
+</div>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+  }
+
+  .wide {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .wide {
+      display: block;
+    }
+
+    .tall {
+      display: none;
+    }
+  }
+</style>
