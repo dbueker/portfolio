@@ -1,5 +1,11 @@
 ---
-/* Elements appear when they scroll into the screen for the first time. They move up
+/* Shows pages and their elements.
+
+   A page appears as a whole, as soon as the images on its first screen are ready. Mark these images with
+   fetchpriority="high", they load first. All other images load right afterwards.
+   After a click on a link the old page stays until then.
+
+   The elements further down appear when they scroll into the screen for the first time. They move up
    a little and fade in, like the links in the mobile menu.
 
    Add one of these attributes to an element:
@@ -7,17 +13,42 @@
    data-reveal="fade"   lines, they only fade in
 
    Elements that belong together form a group: put data-reveal-group on the element around them.
-   As soon as the group enters the screen, its elements appear slightly one after the other.
-   Groups that enter together overlap, so nobody has to wait for the last one.
+   As soon as the group enters the screen and its images are ready, its elements appear slightly one
+   after the other. Groups that enter together overlap, so nobody has to wait for the last one.
 
-   Without an attribute an element is simply there, like the menu and the last line of the footer.
-
-   After a page change the new page appears as a whole, see Layout.astro. The elements that are on the
-   screen then come with it. Only the ones further down appear while scrolling. */
+   Without an attribute an element is simply there, like the menu and the last line of the footer. */
 ---
 
 <script>
-  import { firstImagesReady } from '../scripts/firstImages';
+  const root = document.documentElement;
+
+  /* Images */
+
+  const maxWait = 3000; // Milliseconds. Only for emergencies: without it, a stuck image would block the page.
+
+  // Resolves when all images can be shown or have failed to load
+  const ready = (images: Iterable<HTMLImageElement>) =>
+    Promise.race([
+      Promise.allSettled([...images].map((image) => image.decode())),
+      new Promise((resolve) => setTimeout(resolve, maxWait)),
+    ]);
+
+  const firstImages = (page: Document) => page.querySelectorAll<HTMLImageElement>('img[fetchpriority="high"]');
+
+  // Loads the first images of a page that is not open yet. Images only start to load in a copy for this page.
+  const preloadFirstImages = (page: Document) =>
+    ready([...firstImages(page)].map((image) => document.importNode(image)));
+
+  // Loads the first images of all pages that are linked here, so that they open without waiting
+  const preloadLinkedPages = async () => {
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('main a[href^="/"]')];
+    for (const { href } of links) {
+      const response = await fetch(href);
+      await preloadFirstImages(new DOMParser().parseFromString(await response.text(), 'text/html'));
+    }
+  };
+
+  /* Elements that appear while scrolling */
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -28,14 +59,18 @@
         const isAbove = boundingClientRect.bottom <= 0;
         if (!isIntersecting && !isAbove) continue;
 
+        observer.unobserve(target);
         // The elements inside of a group inherit the position
         if (isIntersecting) (target as HTMLElement).style.setProperty('--position', String(position++));
-        target.classList.add('revealed');
         target.querySelectorAll<HTMLElement>('[data-reveal]').forEach((element, order) => {
           element.style.setProperty('--order', String(order));
-          element.classList.add('revealed');
         });
-        observer.unobserve(target);
+
+        ready(target.querySelectorAll('img')).then(() => {
+          for (const element of [target, ...target.querySelectorAll('[data-reveal]')]) {
+            element.classList.add('revealed');
+          }
+        });
       }
     },
     // Start when the element or group is 40px inside the screen
@@ -48,24 +83,51 @@
       (element) => !element.parentElement!.closest('[data-reveal-group]'),
     );
 
-  // The first page. Do not wait for "astro:page-load" here: it only comes when all images have loaded, also
-  // those further down, and until then the page would stay empty.
-  firstImagesReady(document).then(() => {
-    getTargets()
-      // Someone may have opened another page meanwhile
-      .filter((target) => !target.classList.contains('comes-with-page'))
-      .forEach((target) => observer.observe(target));
-  });
+  /* Pages */
 
-  // Runs after every page change, before the new page is visible
-  document.addEventListener('astro:after-swap', () => {
+  const showPage = async () => {
+    const page = document.body;
     observer.disconnect();
+    await Promise.all([ready(firstImages(document)), document.fonts.ready]);
+    // Another page was opened meanwhile
+    if (page !== document.body) return;
 
     for (const target of getTargets()) {
       if (target.getBoundingClientRect().top < window.innerHeight) target.classList.add('comes-with-page');
       else observer.observe(target);
     }
+    root.classList.add('page-visible');
+
+    // Now all other images, without waiting until they are close to the screen
+    for (const image of document.images) image.loading = 'eager';
+    await ready(document.images);
+    if (page === document.body) await preloadLinkedPages();
+  };
+
+  // After a click on a link: load the new page and its first images, then fade out the old page
+  document.addEventListener('astro:before-preparation', (event) => {
+    const loadNewPage = event.loader;
+    event.loader = async () => {
+      // Visible again after a click on another link while the page was already fading out
+      root.classList.add('page-visible');
+      await loadNewPage();
+      // The browser opens the page itself
+      if (event.defaultPrevented) return;
+      await preloadFirstImages(event.newDocument);
+      // Another link was clicked meanwhile
+      if (event.signal.aborted) return;
+
+      root.classList.remove('page-visible');
+      const fadeOut = document.querySelector('main')!.getAnimations();
+      await Promise.allSettled(fadeOut.map((animation) => animation.finished));
+    };
   });
+
+  // The new page is in place, but not visible yet
+  document.addEventListener('astro:after-swap', showPage);
+
+  // The first page
+  showPage();
 </script>
 
 <style is:global>
@@ -77,6 +139,17 @@
 
   /* Without JavaScript and in print everything is simply visible */
   @media screen and (scripting: enabled) {
+    /* The page, without the menu. Not visible until its first images are ready. */
+    html:not(.page-visible) :is(main, footer) {
+      opacity: 0;
+      transition: opacity var(--fast) var(--ease);
+    }
+
+    .page-visible :is(main, footer) {
+      overflow-anchor: none;
+      animation: reveal var(--page-reveal) backwards;
+    }
+
     [data-reveal]:not(.revealed, .comes-with-page, .comes-with-page *) {
       opacity: 0;
     }
@@ -93,6 +166,7 @@
 
   /* "Reduce motion" is set in the operating system */
   @media screen and (scripting: enabled) and (prefers-reduced-motion: reduce) {
+    .page-visible :is(main, footer),
     .revealed[data-reveal] {
       animation-name: reveal-fade;
     }
