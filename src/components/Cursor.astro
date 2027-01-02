@@ -31,6 +31,8 @@
   document.addEventListener('click', (event) => {
     const area = (event.target as Element).closest<HTMLElement>('[data-scroll-to]');
     if (area && desktopWithMouse.matches) {
+      // Makes the click noticeable: the circle gets a little smaller and grows back
+      getCursor().animate({ scale: [1, 0.85, 1] }, { duration: 300, easing: 'ease-in-out' });
       smoothScroll(document.getElementById(area.dataset.scrollTo!));
     }
   });
