@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" fill="none">
+  <!-- Contract, cut off on the left and at the bottom -->
+  <rect x="-60" y="210" width="545" height="760" rx="50" fill="#fff"/>
+  <g stroke="#d5d8db" stroke-width="20" stroke-linecap="round">
+    <path d="M-20 285h445M-20 455h445M-20 515h325M-20 695h445M-20 755h360"/>
+  </g>
+  <!-- A line leads from every marked clause to its system. The systems lie on top, see the elements in projects.ts -->
+  <g stroke="#a9b0b7" stroke-width="8">
+    <path d="M360 370H740M260 605H740"/>
+  </g>
+  <!-- Marked clauses -->
+  <g stroke-width="56" stroke-linecap="round">
+    <path d="M-20 370h380" stroke="#18ffaf"/>
+    <path d="M-20 605h280" stroke="#0d00ff"/>
+  </g>
+</svg>

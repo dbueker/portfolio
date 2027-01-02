@@ -1,0 +1,159 @@
+---
+/* Map of the systems around an app: what delivers data to it and what uses its data, each with the
+   people responsible. Small screens show everything below each other, from the source to the use. */
+interface System {
+  name: string;
+  responsible: string[];
+}
+
+interface Props {
+  /** Background of the tile, has to be dark */
+  color: string;
+  /** Name of the app in the middle */
+  app: string;
+  sources: { headline: string; systems: System[] };
+  consumers: { headline: string; systems: System[] };
+}
+
+const { color, app, sources, consumers } = Astro.props;
+// Never separates the number from "Stakeholder" at the end of a line
+const keepTogether = (name: string) => name.replaceAll(' ', '\u00a0');
+const arrow = 'M1 6h46M42 1l5 5-5 5';
+---
+
+<div class="tile map" style={`background: ${color}`} data-reveal>
+  {[sources, consumers].map(({ headline, systems }, index) => (
+    <>
+      {index === 1 && (
+        <div class="app">
+          <h3 class="text-body-medium">{app}</h3>
+          <svg viewBox="0 0 48 12" aria-hidden="true">
+            <path d={arrow} />
+          </svg>
+        </div>
+      )}
+      <div class:list={['group', index === 0 ? 'sources' : 'consumers']}>
+        <h3 class="text-body-medium">{headline}</h3>
+        <ul>
+          {systems.map(({ name, responsible }) => (
+            <li>
+              <h4 class="text-body-medium">{name}</h4>
+              <p class="text-body-small-regular">Responsible: {responsible.map(keepTogether).join(', ')}</p>
+              <svg viewBox="0 0 48 12" aria-hidden="true">
+                <path d={arrow} />
+              </svg>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
+  ))}
+</div>
+
+<style>
+  .map {
+    --arrow: 48px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-64);
+  }
+
+  .group {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: var(--space-16);
+  }
+
+  .group > h3 {
+    color: var(--white);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-16);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li,
+  .app {
+    position: relative;
+    padding: var(--space-16) var(--space-24);
+    border-radius: var(--space-24);
+    background: var(--white);
+  }
+
+  h4 {
+    margin: 0;
+  }
+
+  li p {
+    color: var(--grey);
+  }
+
+  .app {
+    display: grid;
+    align-content: center;
+    padding-block: var(--space-24);
+    background: var(--mint);
+    text-align: center;
+  }
+
+  svg {
+    position: absolute;
+    width: var(--arrow);
+    fill: none;
+    stroke: var(--mint);
+    stroke-width: 2;
+  }
+
+  /* Small screens: one arrow from the sources down to the app, one from the app to the consumers */
+  @media (max-width: 767.98px) {
+    svg {
+      top: calc(100% + var(--space-64) / 2);
+      left: 50%;
+      translate: -50% -50%;
+      rotate: 90deg;
+    }
+
+    .sources li:not(:last-child) svg,
+    .consumers svg {
+      display: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .map {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.6fr) minmax(0, 1fr);
+    }
+
+    /* Both columns have the same height, their cards share it */
+    li {
+      display: grid;
+      align-content: center;
+    }
+
+    /* Starts below the headlines of the two columns */
+    .app {
+      margin-top: calc(var(--space-32) + var(--space-16));
+    }
+
+    svg {
+      top: 50%;
+      translate: 0 -50%;
+    }
+
+    .app svg {
+      display: none;
+    }
+
+    .sources svg {
+      left: calc(100% + var(--space-8));
+    }
+
+    .consumers svg {
+      right: calc(100% + var(--space-8));
+    }
+  }
+</style>

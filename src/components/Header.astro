@@ -1,16 +1,21 @@
 ---
+import Badge from './Badge.astro';
+
 interface Props {
   title: string;
   subtitle: string;
+  /** Small label behind the subtitle */
+  badge?: string;
 }
 
-const { title, subtitle } = Astro.props;
+const { title, subtitle, badge } = Astro.props;
 ---
 
 <div class="header">
   <div class="container" data-reveal-group>
     <p class="text-body-regular" data-reveal>
       {subtitle}
+      {badge && <Badge>{badge}</Badge>}
     </p>
     <h1 class="text-title" data-reveal>
       {title}
@@ -25,6 +30,16 @@ const { title, subtitle } = Astro.props;
     grid-template-columns: minmax(0, 1fr);
     row-gap: var(--space-80);
     padding-top: var(--space-80);
+  }
+
+  /* On small screens the badge moves to its own line */
+  p {
+    /* The orange itself would be too pale to read on the light background */
+    --badge-text: color-mix(in srgb, var(--orange) 60%, var(--dark));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-8) var(--space-16);
   }
 
   .text-title {

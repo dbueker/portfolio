@@ -1,6 +1,7 @@
 ---
 import type { ComponentProps } from 'astro/types';
 import AppPreview from './AppPreview.astro';
+import Badge from './Badge.astro';
 
 interface Props {
   href: string;
@@ -9,14 +10,21 @@ interface Props {
   client: string;
   project: string;
   text: string;
+  /** Small label on the image */
+  badge?: string;
 }
 
-const { href, color, preview, client, project, text } = Astro.props;
+const { href, color, preview, client, project, text, badge } = Astro.props;
 ---
 
 <a class="wipe-area" href={href} data-reveal="fade" data-reveal-group>
   <div class="image" style={`background: ${color}`} data-reveal>
     <AppPreview {...preview} />
+    {badge && (
+      <div class="badge">
+        <Badge>{badge}</Badge>
+      </div>
+    )}
   </div>
   <div class="content">
     <h3 class="wipe text-chapter" data-reveal>
@@ -61,6 +69,12 @@ const { href, color, preview, client, project, text } = Astro.props;
     position: relative;
     aspect-ratio: 1;
     border-radius: var(--tile-radius);
+  }
+
+  .badge {
+    position: absolute;
+    top: var(--space-24);
+    left: var(--space-24);
   }
 
   /* The negative margin lines the headline up with the text, despite the padding of the hover effect */
