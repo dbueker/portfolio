@@ -65,7 +65,6 @@ const { href, color, preview, client, project, text } = Astro.props;
 
   /* The negative margin lines the headline up with the text, despite the padding of the hover effect */
   h3 {
-    --wipe-from: transparent;
     --wipe-to: var(--dark);
     --wipe-text: var(--white);
     width: fit-content;
@@ -75,7 +74,6 @@ const { href, color, preview, client, project, text } = Astro.props;
 
   span {
     color: var(--grey);
-    transition: color var(--hover) var(--ease);
   }
 
   .arrow {
@@ -92,10 +90,6 @@ const { href, color, preview, client, project, text } = Astro.props;
     .content {
       max-width: 560px;
       padding-top: var(--space-16);
-    }
-
-    a:hover span {
-      color: inherit;
     }
   }
 

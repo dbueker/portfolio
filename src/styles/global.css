@@ -271,31 +271,23 @@ img {
   padding: var(--space-4) var(--space-8);
 }
 
-/* Hover effect: a colored area slides in from the left behind the text.
-   Set the colors with --wipe-from, --wipe-to and --wipe-text.
+/* Hover effect: a colored background slides in from the left, the text changes its color.
+   Set the colors with --wipe-to (background) and --wipe-text.
    Inside of .wipe-area the effect starts when hovering the whole area, and a click
    shrinks the whole area instead of only the text. */
 
 .wipe {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+  background: linear-gradient(var(--wipe-to), var(--wipe-to)) no-repeat;
+  background-size: 0 100%;
   transition:
+    background-size var(--hover) var(--ease),
     color var(--hover) var(--ease),
     transform var(--fast) var(--ease);
 }
 
-.wipe::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--wipe-from);
-  /* A bit more than 100%, otherwise a thin line can stay visible at the left edge */
-  transform: translateX(-102%);
-  transition:
-    background-color var(--hover) var(--ease),
-    transform var(--hover) var(--ease);
+/* Parts of the text with a color of their own change at the same time as the rest */
+.wipe span {
+  transition: color var(--hover) var(--ease);
 }
 
 .wipe-area {
@@ -305,13 +297,14 @@ img {
 @media (min-width: 768px) {
   .wipe:hover,
   .wipe-area:hover .wipe {
-    color: var(--wipe-text);
+    background-size: 100% 100%;
   }
 
-  .wipe:hover::before,
-  .wipe-area:hover .wipe::before {
-    background: var(--wipe-to);
-    transform: none;
+  .wipe:hover,
+  .wipe:hover span,
+  .wipe-area:hover .wipe,
+  .wipe-area:hover .wipe span {
+    color: var(--wipe-text);
   }
 
   .wipe:not(.wipe-area *):active,
