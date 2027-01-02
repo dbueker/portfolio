@@ -39,10 +39,13 @@
   const preloadFirstImages = (page: Document) =>
     ready([...firstImages(page)].map((image) => document.importNode(image)));
 
-  // Loads the first images of all pages that are linked here, so that they open without waiting
+  // Loads all pages that are linked here with their first images, so that they open without waiting.
+  // Also the home page, which is linked in the menu. Each page only once, without the part after the #.
   const preloadLinkedPages = async () => {
-    const links = [...document.querySelectorAll<HTMLAnchorElement>('main a[href^="/"]')];
-    for (const { href } of links) {
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]')];
+    const pages = new Set(links.map((link) => link.pathname));
+    pages.delete(window.location.pathname);
+    for (const href of pages) {
       const response = await fetch(href);
       await preloadFirstImages(new DOMParser().parseFromString(await response.text(), 'text/html'));
     }
